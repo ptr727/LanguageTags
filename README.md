@@ -1,25 +1,25 @@
-# LanguageTags
+# LanguageTags <!-- omit from toc -->
 
 C# .NET library for ISO 639-2, ISO 639-3, RFC 5646 / BCP 47 language tags.
 
-## Build and Distribution
+## Build and Distribution <!-- omit from toc -->
 
 - **Source Code**: [GitHub][github-link] - Source code, issues, discussions, and CI/CD pipelines.
 - **Versioned Releases**: [GitHub Releases][releases-link] - Version tagged source code and build artifacts.
 - **NuGet Packages** [NuGet Packages][nuget-link] - .NET libraries published to NuGet.org.
 
-### Build Status
+### Build Status <!-- omit from toc -->
 
 [![Release Status][releasebuildstatus-shield]][actions-link]\
 [![Last Commit][lastcommit-shield]][commits-link]
 
-### Releases
+### Releases <!-- omit from toc -->
 
 [![GitHub Release][releaseversion-shield]][releases-link]\
 [![GitHub Pre-Release][prereleaseversion-shield]][releases-link]\
 [![NuGet Release][nugetreleaseversion-shield]][nuget-link]
 
-### Release Notes
+### Release Notes <!-- omit from toc -->
 
 **Version: 1.5**:
 
@@ -32,7 +32,7 @@ C# .NET library for ISO 639-2, ISO 639-3, RFC 5646 / BCP 47 language tags.
 
 See [Release History][history] for complete release notes and older versions.
 
-## Getting Started
+## Getting Started <!-- omit from toc -->
 
 Get started with LanguageTags in two easy steps:
 
@@ -66,14 +66,8 @@ Get started with LanguageTags in two easy steps:
 
 See [Usage][usage] for detailed usage instructions.
 
-## Table of Contents
+## Table of Contents <!-- omit from toc -->
 
-- [Build and Distribution](#build-and-distribution)
-  - [Build Status](#build-status)
-  - [Releases](#releases)
-  - [Release Notes](#release-notes)
-- [Getting Started](#getting-started)
-- [Table of Contents](#table-of-contents)
 - [Overview](#overview)
 - [Installation](#installation)
 - [Usage](#usage)

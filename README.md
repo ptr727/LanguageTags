@@ -548,6 +548,7 @@ isValid = languageTag.IsValid; // true
 
 The third-party tools, libraries, and actions this project depends on.
 
+- [actionlint][actionlint-link]: GitHub Actions workflow linter.
 - [AwesomeAssertions][awesomeassertions-link]: Assertion library for .NET tests.
 - [Codecov][codecov-link]: Coverage reporting service.
 - [CodeRabbit][coderabbit-link]: AI code review service.
@@ -572,6 +573,7 @@ The third-party tools, libraries, and actions this project depends on.
 - [RFC 5646 language tags][rfc5646html-link]: Language tag standard.
 - [Serilog][serilog-link]: Structured logging library for .NET.
 - [System.CommandLine][systemcommandline-link]: Command-line parsing library for .NET.
+- [UN M.49 region codes][unm49-link]: Region code standard.
 - [xUnit.Net][xunit-link]: Test framework for .NET.
 
 ## License
@@ -636,6 +638,7 @@ Licensed under the [MIT License][license]\
 <!-- External -->
 
 [acceptlanguage-link]: https://www.rfc-editor.org/rfc/rfc9110.html#name-accept-language
+[actionlint-link]: https://github.com/rhysd/actionlint
 [awesomeassertions-link]: https://awesomeassertions.org/
 [bcp47-link]: https://www.rfc-editor.org/info/bcp47
 [cldr-link]: https://cldr.unicode.org/

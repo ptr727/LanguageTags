@@ -574,6 +574,7 @@ The third-party tools, libraries, and actions this project depends on.
 - [Serilog][serilog-link]: Structured logging library for .NET.
 - [System.CommandLine][systemcommandline-link]: Command-line parsing library for .NET.
 - [UN M.49 region codes][unm49-link]: Region code standard.
+- [uv][uv-link]: Python package and project manager.
 - [xUnit.Net][xunit-link]: Test framework for .NET.
 
 ## License
@@ -697,6 +698,7 @@ Licensed under the [MIT License][license]\
 [systemcommandline-link]: https://github.com/dotnet/command-line-api
 [unm49-link]: https://unstats.un.org/unsd/methodology/m49/
 [unm49source-link]: https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml
+[uv-link]: https://docs.astral.sh/uv/
 [w3cchoosingtag-link]: https://www.w3.org/International/questions/qa-choosing-language-tags
 [w3ctags-link]: https://www.w3.org/International/articles/language-tags/
 [wikipediacodes-link]: https://en.wikipedia.org/wiki/Codes_for_constructed_languages

@@ -567,7 +567,7 @@ The third-party tools, libraries, and actions this project depends on.
 - [Microsoft.Extensions.Logging.Abstractions][mslogging-link]: Logging abstractions for .NET.
 - [Microsoft.Testing.Platform][mstestingplatform-link]: Test runner and extension host for .NET.
 - [Nerdbank.GitVersioning][nerbankgitversion-link]: Version computation from git height.
-- [NuGet Login][nugetlogin-link]: GitHub action that exchanges a workflow identity token for a short-lived NuGet API key.
+- [NuGet Login][nuget-login-link]: GitHub action that exchanges an OIDC token for a short-lived NuGet API key.
 - [Paths Filter][pathsfilter-link]: GitHub action that filters jobs by changed paths.
 - [Qodo][qodo-link]: AI code review service.
 - [RFC 5646 language tags][rfc5646html-link]: Language tag standard.
@@ -672,7 +672,7 @@ Licensed under the [MIT License][license]\
 [mslogging-link]: https://learn.microsoft.com/dotnet/core/extensions/logging
 [mstestingplatform-link]: https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro
 [nerbankgitversion-link]: https://github.com/dotnet/Nerdbank.GitVersioning
-[nugetlogin-link]: https://github.com/NuGet/login
+[nuget-login-link]: https://github.com/NuGet/login
 [oxigraphoxilangtag-link]: https://github.com/oxigraph/oxilangtag
 [pathsfilter-link]: https://github.com/dorny/paths-filter
 [pyfischrustlanguagetags-link]: https://github.com/pyfisch/rust-language-tags/

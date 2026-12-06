@@ -11,6 +11,7 @@ C# .NET library for ISO 639-2, ISO 639-3, RFC 5646 / BCP 47 language tags.
 ### Build Status <!-- omit from toc -->
 
 [![Release Status][releasebuildstatus-shield]][actions-link]\
+[![Coverage][coverage-shield]][coverage-link]\
 [![Last Commit][lastcommit-shield]][commits-link]
 
 ### Releases <!-- omit from toc -->
@@ -594,6 +595,7 @@ Licensed under the [MIT License][license]\
 
 <!-- Shields -->
 
+[coverage-shield]: https://img.shields.io/codecov/c/github/ptr727/LanguageTags?logo=codecov&label=Coverage
 [lastcommit-shield]: https://img.shields.io/github/last-commit/ptr727/LanguageTags?logo=github&label=Last%20Commit
 [license-shield]: https://img.shields.io/github/license/ptr727/LanguageTags?label=License
 [nugetreleaseversion-shield]: https://img.shields.io/nuget/v/ptr727.LanguageTags?logo=nuget&label=NuGet%20Release
@@ -605,6 +607,7 @@ Licensed under the [MIT License][license]\
 
 [actions-link]: https://github.com/ptr727/LanguageTags/actions
 [commits-link]: https://github.com/ptr727/LanguageTags/commits/main
+[coverage-link]: https://app.codecov.io/gh/ptr727/LanguageTags
 [discussions-link]: https://github.com/ptr727/LanguageTags/discussions
 [github-link]: https://github.com/ptr727/LanguageTags
 [issues-link]: https://github.com/ptr727/LanguageTags/issues

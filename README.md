@@ -607,7 +607,6 @@ Licensed under the [MIT License][license]\
 
 [actions-link]: https://github.com/ptr727/LanguageTags/actions
 [commits-link]: https://github.com/ptr727/LanguageTags/commits/main
-[coverage-link]: https://app.codecov.io/gh/ptr727/LanguageTags
 [discussions-link]: https://github.com/ptr727/LanguageTags/discussions
 [github-link]: https://github.com/ptr727/LanguageTags
 [issues-link]: https://github.com/ptr727/LanguageTags/issues
@@ -649,6 +648,7 @@ Licensed under the [MIT License][license]\
 [codecov-link]: https://about.codecov.io/
 [coderabbit-link]: https://www.coderabbit.ai/
 [contentlanguage-link]: https://www.rfc-editor.org/rfc/rfc9110.html#name-content-language
+[coverage-link]: https://app.codecov.io/gh/ptr727/LanguageTags
 [csharpier-link]: https://csharpier.com/
 [cspell-link]: https://cspell.org
 [dansmithlanguagetagssharp-link]: https://github.com/DanSmith/languagetags-sharp

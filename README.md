@@ -1,25 +1,26 @@
-# LanguageTags
+# LanguageTags <!-- omit from toc -->
 
 C# .NET library for ISO 639-2, ISO 639-3, RFC 5646 / BCP 47 language tags.
 
-## Build and Distribution
+## Build and Distribution <!-- omit from toc -->
 
 - **Source Code**: [GitHub][github-link] - Source code, issues, discussions, and CI/CD pipelines.
 - **Versioned Releases**: [GitHub Releases][releases-link] - Version tagged source code and build artifacts.
 - **NuGet Packages** [NuGet Packages][nuget-link] - .NET libraries published to NuGet.org.
 
-### Build Status
+### Build Status <!-- omit from toc -->
 
 [![Release Status][releasebuildstatus-shield]][actions-link]\
+[![Coverage][coverage-shield]][coverage-link]\
 [![Last Commit][lastcommit-shield]][commits-link]
 
-### Releases
+### Releases <!-- omit from toc -->
 
 [![GitHub Release][releaseversion-shield]][releases-link]\
 [![GitHub Pre-Release][prereleaseversion-shield]][releases-link]\
 [![NuGet Release][nugetreleaseversion-shield]][nuget-link]
 
-### Release Notes
+### Release Notes <!-- omit from toc -->
 
 **Version: 1.5**:
 
@@ -32,7 +33,7 @@ C# .NET library for ISO 639-2, ISO 639-3, RFC 5646 / BCP 47 language tags.
 
 See [Release History][history] for complete release notes and older versions.
 
-## Getting Started
+## Getting Started <!-- omit from toc -->
 
 Get started with LanguageTags in two easy steps:
 
@@ -66,14 +67,8 @@ Get started with LanguageTags in two easy steps:
 
 See [Usage][usage] for detailed usage instructions.
 
-## Table of Contents
+## Table of Contents <!-- omit from toc -->
 
-- [Build and Distribution](#build-and-distribution)
-  - [Build Status](#build-status)
-  - [Releases](#releases)
-  - [Release Notes](#release-notes)
-- [Getting Started](#getting-started)
-- [Table of Contents](#table-of-contents)
 - [Overview](#overview)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -554,19 +549,33 @@ isValid = languageTag.IsValid; // true
 
 The third-party tools, libraries, and actions this project depends on.
 
+- [actionlint][actionlint-link]: GitHub Actions workflow linter.
 - [AwesomeAssertions][awesomeassertions-link]: Assertion library for .NET tests.
-- [Create Pull Request][createpr-link]: GitHub action that opens a pull request from workspace changes.
+- [Codecov][codecov-link]: Coverage reporting service.
+- [CodeRabbit][coderabbit-link]: AI code review service.
 - [CSharpier][csharpier-link]: C# code formatter.
 - [cspell][cspell-link]: Spell checker.
 - [dotnet-outdated][dotnetoutdated-link]: Outdated NuGet dependency reporter.
 - [editorconfig-checker][editorconfigchecker-link]: Line-ending and whitespace linter.
-- [GH Release][ghrelease-link]: GitHub action that creates a release.
 - [GitHub Actions][ghactions-link]: CI and automation runner.
+- [GitHub CLI][ghcli-link]: Command-line client for GitHub.
+- [GitHub Copilot][ghcopilot-link]: AI coding assistant and code reviewer.
 - [GitHub Dependabot][ghdependabot-link]: Dependency update bot.
 - [Husky.Net][huskynet-link]: Git hook manager for .NET.
+- [ISO 639-2 language tags][iso6392langhome-link]: Language code standard.
+- [ISO 639-3 language tags][iso6393-link]: Language code standard.
 - [markdownlint-cli2][markdownlintcli2-link]: Markdown linter.
+- [Microsoft.Extensions.Logging.Abstractions][mslogging-link]: Logging abstractions for .NET.
+- [Microsoft.Testing.Platform][mstestingplatform-link]: Test runner and extension host for .NET.
 - [Nerdbank.GitVersioning][nerbankgitversion-link]: Version computation from git height.
+- [NuGet Login][nuget-login-link]: GitHub action that exchanges an OIDC token for a short-lived NuGet API key.
+- [Paths Filter][pathsfilter-link]: GitHub action that filters jobs by changed paths.
+- [Qodo][qodo-link]: AI code review service.
+- [RFC 5646 language tags][rfc5646html-link]: Language tag standard.
 - [Serilog][serilog-link]: Structured logging library for .NET.
+- [System.CommandLine][systemcommandline-link]: Command-line parsing library for .NET.
+- [UN M.49 region codes][unm49-link]: Region code standard.
+- [uv][uv-link]: Python package and project manager.
 - [xUnit.Net][xunit-link]: Test framework for .NET.
 
 ## License
@@ -586,6 +595,7 @@ Licensed under the [MIT License][license]\
 
 <!-- Shields -->
 
+[coverage-shield]: https://img.shields.io/codecov/c/github/ptr727/LanguageTags?logo=codecov&label=Coverage
 [lastcommit-shield]: https://img.shields.io/github/last-commit/ptr727/LanguageTags?logo=github&label=Last%20Commit
 [license-shield]: https://img.shields.io/github/license/ptr727/LanguageTags?label=License
 [nugetreleaseversion-shield]: https://img.shields.io/nuget/v/ptr727.LanguageTags?logo=nuget&label=NuGet%20Release
@@ -631,25 +641,30 @@ Licensed under the [MIT License][license]\
 <!-- External -->
 
 [acceptlanguage-link]: https://www.rfc-editor.org/rfc/rfc9110.html#name-accept-language
+[actionlint-link]: https://github.com/rhysd/actionlint
 [awesomeassertions-link]: https://awesomeassertions.org/
 [bcp47-link]: https://www.rfc-editor.org/info/bcp47
 [cldr-link]: https://cldr.unicode.org/
+[codecov-link]: https://about.codecov.io/
+[coderabbit-link]: https://www.coderabbit.ai/
 [contentlanguage-link]: https://www.rfc-editor.org/rfc/rfc9110.html#name-content-language
-[createpr-link]: https://github.com/marketplace/actions/create-pull-request
+[coverage-link]: https://app.codecov.io/gh/ptr727/LanguageTags
 [csharpier-link]: https://csharpier.com/
 [cspell-link]: https://cspell.org
 [dansmithlanguagetagssharp-link]: https://github.com/DanSmith/languagetags-sharp
 [dotnetoutdated-link]: https://github.com/dotnet-outdated/dotnet-outdated
 [editorconfigchecker-link]: https://github.com/editorconfig-checker/editorconfig-checker
 [ghactions-link]: https://github.com/actions
+[ghcli-link]: https://cli.github.com/
+[ghcopilot-link]: https://github.com/features/copilot
 [ghdependabot-link]: https://github.com/dependabot
-[ghrelease-link]: https://github.com/marketplace/actions/gh-release
 [huskynet-link]: https://alirezanet.github.io/Husky.Net/
 [ianatags-link]: https://www.iana.org/assignments/language-subtags-tags-extensions/language-subtags-tags-extensions.xhtml
 [ietflanguagetag-link]: https://en.wikipedia.org/wiki/IETF_language_tag
 [iso15924-link]: https://unicode.org/iso15924/iso15924-codes.html
 [iso31661-link]: https://en.wikipedia.org/wiki/ISO_3166-1
 [iso6392-link]: https://www.loc.gov/standards/iso639-2/
+[iso6392langhome-link]: https://www.loc.gov/standards/iso639-2/langhome.html
 [iso6392source-link]: https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt
 [iso6393-link]: https://iso639-3.sil.org/
 [iso6393source-link]: https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab
@@ -657,12 +672,18 @@ Licensed under the [MIT License][license]\
 [markdownlintcli2-link]: https://github.com/DavidAnson/markdownlint-cli2
 [matroskalanguage-link]: https://datatracker.ietf.org/doc/html/draft-ietf-cellar-matroska-07#name-language-codes
 [mattcglanguagesubtagregistry-link]: https://github.com/mattcg/language-subtag-registry
+[mslogging-link]: https://learn.microsoft.com/dotnet/core/extensions/logging
+[mstestingplatform-link]: https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro
 [nerbankgitversion-link]: https://github.com/dotnet/Nerdbank.GitVersioning
+[nuget-login-link]: https://github.com/NuGet/login
 [oxigraphoxilangtag-link]: https://github.com/oxigraph/oxilangtag
+[pathsfilter-link]: https://github.com/dorny/paths-filter
 [pyfischrustlanguagetags-link]: https://github.com/pyfisch/rust-language-tags/
+[qodo-link]: https://www.qodo.ai/
 [r12asubtags-link]: https://r12a.github.io/app-subtags/
 [rfc4647-link]: https://www.rfc-editor.org/info/rfc4647
 [rfc5646-link]: https://www.rfc-editor.org/info/rfc5646
+[rfc5646html-link]: https://www.rfc-editor.org/rfc/rfc5646.html
 [rfc5646section21-link]: https://www.rfc-editor.org/rfc/rfc5646#section-2.1
 [rfc5646section221-link]: https://www.rfc-editor.org/rfc/rfc5646#section-2.2.1
 [rfc5646section222-link]: https://www.rfc-editor.org/rfc/rfc5646#section-2.2.2
@@ -677,8 +698,10 @@ Licensed under the [MIT License][license]\
 [rfc5646source-link]: https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry
 [rspeerlangcodes-link]: https://github.com/rspeer/langcodes
 [serilog-link]: https://serilog.net/
+[systemcommandline-link]: https://github.com/dotnet/command-line-api
 [unm49-link]: https://unstats.un.org/unsd/methodology/m49/
 [unm49source-link]: https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml
+[uv-link]: https://docs.astral.sh/uv/
 [w3cchoosingtag-link]: https://www.w3.org/International/questions/qa-choosing-language-tags
 [w3ctags-link]: https://www.w3.org/International/articles/language-tags/
 [wikipediacodes-link]: https://en.wikipedia.org/wiki/Codes_for_constructed_languages

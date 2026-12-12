@@ -22,14 +22,11 @@ C# .NET library for ISO 639-2, ISO 639-3, RFC 5646 / BCP 47 language tags.
 
 ### Release Notes <!-- omit from toc -->
 
-**Version: 1.5**:
+**Version: 1.6**:
 
 **Summary**:
 
-- Internal CI/CD rework, no library API changes.
-  - Branch-scoped self-publishing workflows
-  - Keyless OIDC NuGet publishing.
-  - Hardened repository configuration, see [WORKFLOW.md][workflow].
+- Added a .NET 11.0 build of the package beside the .NET 10.0 one. A .NET 11 consumer gets the C# 15 build, and a .NET 10 consumer keeps the build it had. The public API is the same on both.
 
 See [Release History][history] for complete release notes and older versions.
 

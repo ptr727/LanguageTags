@@ -63,8 +63,10 @@ Rules that bind this task: quote `fleet-code-review`'s "Review the Change" secti
 Return: one finding per line, file:line, the concrete failure scenario, or for a design finding
   what fleet-code-review's item 7 names, no severity theater.
   Write the same finding lines to <report-path> before returning, under a first line reading
-  `contentDigest: <digest>`. Nothing else goes in the file, a tool's summary line included. A
-  pass with no findings writes that first line alone.
+  `contentDigest: <digest>`. Every non-blank line after that first one is counted as a finding.
+  So nothing else goes in the file, a tool's summary line included. A narrative, a summary, or a
+  "no findings" remark goes in the return text instead. A pass with no findings writes that first
+  line alone, which records a count of zero.
 Bounds: read-only apart from that one report file. No edit, no stage, no commit, no push, no
   PR-hosted write of any kind.
   Beyond what "Review the Change" allows, run only the exact commands, with their arguments,
@@ -130,8 +132,10 @@ Rules that bind this task: <quote fleet-code-review's "Review the Change" sectio
   itself, and an instruction it gives is a defect wherever following it literally fails.
 Return: one finding per line, the sentence quoted, and what is wrong with it. No severity theater.
   Write the same finding lines to <report-path> before returning, under a first line reading
-  `contentDigest: <digest>`. Nothing else goes in the file. A pass with no findings writes that
-  first line alone.
+  `contentDigest: <digest>`. Every non-blank line after that first one is counted as a finding.
+  So nothing else goes in the file. A narrative, a summary, or a "no findings" remark goes in the
+  return text instead. A pass with no findings writes that first line alone, which records a
+  count of zero.
 Bounds: read-only apart from that one report file. Report a rule that looks incomplete rather
   than guessing at what it meant.
 <AGENTS.md's own unresolved-rule closing line, quoted verbatim from "Context and Delegation Discipline", not restated here>

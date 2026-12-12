@@ -112,10 +112,13 @@ maintainer can supply what section 0A lists.
    configuration, the secrets included. It runs after that first run so the required check exists
    before a ruleset binds it. Where the repo is public, the first public-interaction limit follows
    `STANDUP.md` section 4's pilot-first rule. Then run the same command's `check` subcommand. A
-   non-zero exit there means drift was found, not a command failure. Review what it reports. It
-   reads the agent policy files from `main`. That branch holds only the empty root commit until the
-   first promotion, so it reports them as missing here. Step 9's `check --ref develop` is the one that
-   must pass. The pull request then merges, squashed, and step 9 follows.
+   non-zero exit there is reported drift or an incomplete check, and the second does not
+   establish drift for what it left unchecked. Its causes include `uv` missing on the host, a
+   transport error, and a file reported unreadable rather than missing. Resolve the cause and
+   rerun `check` until it answers. Then review what it reports. It reads the agent policy files
+   from `main`. That branch holds only the empty root commit until the first promotion, so it
+   reports them as missing here. Step 9's `check --ref develop` is the one that must pass. The
+   pull request then merges, squashed, and step 9 follows.
 
 9. **Verify with the audit.** STANDUP.md section 5: run `AUDIT.md` end to end. The repo is stood
    up only when it passes for its type, or a hub-committed `reports/<repo>/audit.md`

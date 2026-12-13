@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <!-- The package ships one build per supported .NET line, so the single default from Directory.Build.props is cleared here. -->
+    <!-- A TargetFramework value would otherwise take precedence over TargetFrameworks and build only one target. -->
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <AssemblyName>LanguageTags</AssemblyName>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <Authors>Pieter Viljoen</Authors>
@@ -26,6 +30,11 @@
     <RootNamespace>ptr727.LanguageTags</RootNamespace>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <Version>1.0.0.0</Version>
+  </PropertyGroup>
+  <!-- Under C# 15 IDE0028 asks for the with(...) collection argument form wherever a comparer or capacity is passed, which C# 14 cannot compile. -->
+  <!-- The net10.0 build compiles the same source as C# 14, so the rule stays enforced there and is suppressed on the net11.0 build alone. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <NoWarn>$(NoWarn);IDE0028</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />

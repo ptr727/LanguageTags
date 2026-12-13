@@ -62,6 +62,10 @@ jobs:
     uses: ptr727/ProjectTemplate/.github/workflows/validate-task.yml@a335874b1d6483d965a25bf7ab6b44ee67fb1ffc # 2.0.1733
     permissions:
       contents: read
+      pull-requests: read
+    # The tests run on both library target frameworks, so CI installs the .NET 10 runtime beside the global.json line.
+    with:
+      dotnet-versions: '["11.0", "10.0"]'
     # Mapped explicitly rather than inherited, since this is a cross-repository call and secrets: inherit would hand the callee every secret this repository holds.
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

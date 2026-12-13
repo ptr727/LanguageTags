@@ -98,7 +98,8 @@ section 3 describes.
    probe cleared them. A finding classified modified rather than stale gets its diff read before being overwritten.
    The reason is that it may be an improvement the hub should adopt instead of a mistake to erase.
    A carried copy matching the hub's `develop` tip but not `main` is an advisory rather than drift,
-   so a resync does not re-vendor it. Take the advisory list from `spec/audit.py --branch develop`
+   so a resync does not re-vendor it. A copy that also matches a past `main` revision stays stale
+   drift and is re-vendored. Take the advisory list from `spec/audit.py --branch develop`
    before step 1, since step 1's section re-vendor can overwrite one too. After each apply and
    before its commit, restore each advisory path, and for a section advisory only its `##` region.
    Where `develop` removed the advisory path, delete the file the apply created instead.

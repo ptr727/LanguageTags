@@ -14,14 +14,14 @@
       "commands": [
         "husky"
       ],
-      "rollForward": false
+      "rollForward": true
     },
     "dotnet-outdated-tool": {
       "version": "4.9.0",
       "commands": [
         "dotnet-outdated"
       ],
-      "rollForward": false
+      "rollForward": true
     }
   }
 }

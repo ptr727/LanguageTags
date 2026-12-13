@@ -6,7 +6,7 @@ The library is published as the NuGet package `ptr727.LanguageTags` and consumed
 
 ## Projects
 
-- **`LanguageTags`** ([`LanguageTags/LanguageTags.csproj`][library-project]): the library, and the only packable project. Target framework .NET 10.0, AOT compatible (`<IsAotCompatible>true</IsAotCompatible>`). Its source is the publisher's shipped input, so a change here republishes the package.
+- **`LanguageTags`** ([`LanguageTags/LanguageTags.csproj`][library-project]): the library, and the only packable project. It targets .NET 10.0 and .NET 11.0, and the package carries one assembly per target framework. AOT compatible (`<IsAotCompatible>true</IsAotCompatible>`). Its source is the publisher's shipped input, so a change here republishes the package.
 - **`LanguageTagsCreate`** ([`LanguageTagsCreate/LanguageTagsCreate.csproj`][codegen-project]): the CLI codegen tool. It downloads four registries, ISO 639-2 from the Library of Congress, ISO 639-3 from SIL, RFC 5646 / BCP 47 from IANA, and UN M.49 from the Unicode CLDR supplemental data, converts each to JSON, and generates the C# data files. Never packaged, and never referenced by the library.
 - **`LanguageTagsTests`** ([`LanguageTagsTests/LanguageTagsTests.csproj`][tests-project]): the xUnit v3 suite, asserting through AwesomeAssertions and running on native Microsoft.Testing.Platform.
 

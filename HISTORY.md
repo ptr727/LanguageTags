@@ -4,6 +4,9 @@ C# .NET library for ISO 639-2, ISO 639-3, RFC 5646 / BCP 47 language tags.
 
 ## Release History
 
+- Version 1.6:
+  - Added a .NET 11.0 build of the package beside the .NET 10.0 one, and the package now carries one assembly per target framework. A .NET 11 consumer gets the build compiled as C# 15 against the .NET 11 libraries and analyzers. A .NET 10 consumer keeps the C# 14 build it had, and the public API is the same on both.
+  - Moved the build to the .NET 11 SDK. The tests now run once per target framework, so each packaged assembly is exercised on its own runtime.
 - Version 1.5:
   - Reverted the shared project-template CI/CD adoption. Tracking the template took high ongoing effort, produced frequent build and release failures, and returned little for a single-library repo.
   - Replaced it with a branch-scoped, self-sufficient workflow set written for this project: one run targets one branch, the version is computed once, and the package publishes itself when its shipped content changes (source, embedded data, version floor, or build configuration). Dependency and GitHub Actions bumps are excluded, so routine churn does not republish.

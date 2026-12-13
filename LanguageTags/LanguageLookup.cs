@@ -258,7 +258,8 @@ public sealed class LanguageLookup
             // The tag starts with the prefix, and the next character is a -
             if (
                 languageTag.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
-                && languageTag[prefix.Length..].StartsWith('-')
+                && languageTag.Length > prefix.Length
+                && languageTag[prefix.Length] == '-'
             )
             {
                 // Prefix match

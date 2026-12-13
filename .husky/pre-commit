@@ -1,5 +1,4 @@
 #!/bin/sh
-
 # The strict-mode header below is set -eu rather than the set -Eeuo pipefail the shell-codestyle rule states.
 # This hook is an sh script rather than a Bash one, and neither -E nor pipefail is POSIX.
 # The header also sits below the source line, because husky.sh is generated code this hook does not control and -u would fail on any unset variable it reads.
@@ -32,6 +31,40 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 
 hub_fetch_run="$PWD/hub_fetch_run.py"
 
+# An interrupt stops the running tool, removes the list file, and re-raises the signal, per CODESTYLE.md "Interrupts in Shell".
+# This is POSIX sh, so the trap removes the file itself, since dash runs no EXIT trap when the re-raised signal ends it.
+staged=""
+child=""
+interrupted() {
+    if [ -n "$child" ]; then
+        kill "$child" 2>/dev/null || :
+        wait "$child" || :
+    fi
+    if [ -n "$staged" ]; then
+        rm -f "$staged"
+    fi
+    echo "pre-commit: interrupted by SIG$1." >&2
+    trap - "$1"
+    kill -s "$1" "$$"
+}
+trap 'if [ -n "$staged" ]; then rm -f "$staged"; fi' EXIT
+trap 'interrupted INT; exit 130' INT
+trap 'interrupted TERM; exit 143' TERM
+
+# The hub_fetch_run.py step runs in the background and is waited for, since a trap runs only once a foreground command returns.
+# It stops the gate it starts when the trap stops it.
+# The trap stops it with SIGTERM, because a background child ignores SIGINT.
+# A launcher such as uvx, uv run, or dotnet stays in the foreground, so a Ctrl-C reaches the tool it starts.
+# In the background that tool would ignore SIGINT, and the trap's SIGTERM would reach it only through a launcher that forwards it.
+run_child() {
+    "$@" &
+    child=$!
+    status=0
+    wait "$child" || status=$?
+    child=""
+    return "$status"
+}
+
 # .NET: CSharpier + dotnet format style via Husky.Net.
 # Drop this block in a non-.NET repo, rather than guarding it.
 # A repo that keeps it declares dotnet required, and a missing tool fails the commit loudly, not silently.
@@ -41,27 +74,29 @@ dotnet husky run || exit 1
 # Running one rather than testing for a name is the point.
 # That is because Git Bash inherits a Windows PATH that can carry a name which fails when run.
 if py -3 --version >/dev/null 2>&1; then
-    run_py() { py -3 "$@"; }
+    run_py() { run_child py -3 "$@"; }
 elif python3 --version >/dev/null 2>&1; then
-    run_py() { python3 "$@"; }
+    run_py() { run_child python3 "$@"; }
 else
     echo "pre-commit: neither 'py -3 --version' nor 'python3 --version' ran, so the doc gates did not run." >&2
     exit 1
 fi
 
 # The prose gate reads the paths this commit stages, so an unrelated untracked file cannot refuse it.
+# `--diff-commit` has the gate diff against HEAD, or against both parents on a merge commit, so no line either parent brought reads as added.
 # It reads their working-tree content, so a partially staged file is judged on all of its edits.
 # A path that is no longer a file is dropped, since the gate refuses a submodule or a deleted path.
 # An empty list skips the gate, which given no path would scan the whole tree.
 # The inner sh checks for that itself, since GNU xargs runs once on empty input and BSD xargs does not.
-# The list is read once on its own first, because a pipeline hides a failure of its first command.
+# The list goes to a file and is read from there, because a pipeline hides a failure of its first command.
 # `--skip-generated` passes over a staged file in a generated tree, as a whole-tree scan does.
 # The run_py function is out of reach of xargs, so uv chooses the interpreter, which hub_fetch_run.py needs anyway.
 # The pull request gate reads every line the branch changes against its base.
-git diff --cached --name-only --diff-filter=ACMRT -z >/dev/null || exit 1
+# The xargs call runs in the foreground, since a signal sent to xargs alone would not reach the gate it starts.
+staged=$(mktemp) || exit 1
+git diff --cached --name-only --diff-filter=ACMRT -z >"$staged" || exit 1
 # shellcheck disable=SC2016  # Each expansion belongs to the inner sh.
-git diff --cached --name-only --diff-filter=ACMRT -z |
-    xargs -0 sh -c 'fetch=$1; shift; for p do shift; if [ -f "$p" ]; then set -- "$@" "$p"; fi; done
-        [ "$#" -eq 0 ] || exec uv run --no-project python "$fetch" .github/actions/prose-gate/prose_lint.py \
-            --skip-generated --diff HEAD -- "$@"' sh "$hub_fetch_run" || exit 1
+xargs -0 sh -c 'fetch=$1; shift; for p do shift; if [ -f "$p" ]; then set -- "$@" "$p"; fi; done
+    [ "$#" -eq 0 ] || exec uv run --no-project python "$fetch" .github/actions/prose-gate/prose_lint.py \
+        --skip-generated --diff-commit -- "$@"' sh "$hub_fetch_run" <"$staged" || exit 1
 run_py "$hub_fetch_run" .github/actions/repo-gate/repo_gate.py --check eol || exit 1

@@ -28,14 +28,15 @@ internal sealed class CommandLine
 
     internal RootCommand CreateRootCommand()
     {
-        RootCommand rootCommand = new("Download and generate language tag data and code")
-        {
+        RootCommand rootCommand =
+        [
+            with("Download and generate language tag data and code"),
             _logLevelOption,
             _logFileOption,
             _logFileClearOption,
             _codePathOption,
             _skipDownloadOption,
-        };
+        ];
         rootCommand.SetAction(
             (parseResult, cancellationToken) =>
             {

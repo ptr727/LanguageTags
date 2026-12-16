@@ -1,5 +1,5 @@
 {
-  "FileDate": "2026-09-17",
+  "FileDate": "2026-11-30",
   "RecordList": [
     {
       "Type": "Language",
@@ -888,6 +888,7 @@
       "Type": "Language",
       "SubTag": "iu",
       "Description": [
+        "Canadian Inuktut",
         "Inuktitut"
       ],
       "Added": "2005-10-16",
@@ -2603,6 +2604,7 @@
       "Type": "Language",
       "SubTag": "abg",
       "Description": [
+        "Wagama",
         "Abaga"
       ],
       "Added": "2009-07-29",
@@ -6694,10 +6696,10 @@
       "Type": "Language",
       "SubTag": "asw",
       "Description": [
-        "Australian Aborigines Sign Language"
+        "Australian Indigenous Sign Languages"
       ],
       "Added": "2009-07-29",
-      "Scope": "None",
+      "Scope": "Collection",
       "Comments": [],
       "Prefix": []
     },
@@ -6782,6 +6784,7 @@
       "Type": "Language",
       "SubTag": "ate",
       "Description": [
+        "Mand",
         "Atemble"
       ],
       "Added": "2009-07-29",
@@ -18796,7 +18799,8 @@
       "Type": "Language",
       "SubTag": "cuk",
       "Description": [
-        "San Blas Kuna"
+        "San Blas Kuna",
+        "San Blas Guna"
       ],
       "Added": "2009-07-29",
       "Scope": "None",
@@ -20000,6 +20004,7 @@
       "Type": "Language",
       "SubTag": "dge",
       "Description": [
+        "Degenang",
         "Degenan"
       ],
       "Added": "2009-07-29",
@@ -24403,6 +24408,17 @@
         "Fiwaga"
       ],
       "Added": "2009-07-29",
+      "Scope": "None",
+      "Comments": [],
+      "Prefix": []
+    },
+    {
+      "Type": "Language",
+      "SubTag": "fjs",
+      "Description": [
+        "Fiji Sign Language"
+      ],
+      "Added": "2026-11-28",
       "Scope": "None",
       "Comments": [],
       "Prefix": []
@@ -38732,6 +38748,7 @@
       "Type": "Language",
       "SubTag": "koz",
       "Description": [
+        "Amako",
         "Korak"
       ],
       "Added": "2009-07-29",
@@ -44377,6 +44394,7 @@
       "Type": "Language",
       "SubTag": "lnm",
       "Description": [
+        "Pondi",
         "Langam"
       ],
       "Added": "2009-07-29",
@@ -47642,7 +47660,8 @@
       "Type": "Language",
       "SubTag": "mgt",
       "Description": [
-        "Mongol"
+        "Mwakai",
+        "Mongol (Papua New Guinea)"
       ],
       "Added": "2009-07-29",
       "Scope": "None",
@@ -53131,7 +53150,9 @@
       "Type": "Language",
       "SubTag": "nan",
       "Description": [
-        "Min Nan Chinese"
+        "Min Nan Chinese",
+        "Taigi",
+        "Taiwanese"
       ],
       "Added": "2009-07-29",
       "Scope": "None",
@@ -63309,6 +63330,7 @@
       "Type": "Language",
       "SubTag": "ppe",
       "Description": [
+        "Baiyamo",
         "Papi"
       ],
       "Added": "2009-07-29",
@@ -63331,7 +63353,7 @@
       "Type": "Language",
       "SubTag": "ppk",
       "Description": [
-        "Uma"
+        "Uma (Indonesia)"
       ],
       "Added": "2009-07-29",
       "Scope": "None",
@@ -63342,8 +63364,9 @@
       "Type": "Language",
       "SubTag": "ppl",
       "Description": [
-        "Pipil",
-        "Nicarao"
+        "Central American Nawat",
+        "Nicarao",
+        "Pipil"
       ],
       "Added": "2009-07-29",
       "Scope": "None",
@@ -66518,6 +66541,7 @@
       "Type": "Language",
       "SubTag": "roe",
       "Description": [
+        "Uma (Papua New Guinea)",
         "Ronji"
       ],
       "Added": "2009-07-29",
@@ -68311,6 +68335,7 @@
       "Type": "Language",
       "SubTag": "seo",
       "Description": [
+        "Asaba",
         "Suarmin"
       ],
       "Added": "2009-07-29",
@@ -71504,6 +71529,7 @@
       "Type": "Language",
       "SubTag": "ssj",
       "Description": [
+        "Wia",
         "Sausi"
       ],
       "Added": "2009-07-29",
@@ -79484,7 +79510,7 @@
       "Type": "Language",
       "SubTag": "ulw",
       "Description": [
-        "Ulwa"
+        "Ulwa (Nicaragua)"
       ],
       "Added": "2010-03-11",
       "Scope": "None",
@@ -79900,6 +79926,7 @@
       "Type": "Language",
       "SubTag": "urg",
       "Description": [
+        "Kobuka",
         "Urigina"
       ],
       "Added": "2009-07-29",
@@ -85128,6 +85155,17 @@
     },
     {
       "Type": "Language",
+      "SubTag": "xiw",
+      "Description": [
+        "Shiwa"
+      ],
+      "Added": "2026-11-28",
+      "Scope": "None",
+      "Comments": [],
+      "Prefix": []
+    },
+    {
+      "Type": "Language",
       "SubTag": "xiy",
       "Description": [
         "Xipaya"
@@ -88302,6 +88340,7 @@
       "Type": "Language",
       "SubTag": "yev",
       "Description": [
+        "Yeri",
         "Yapunda"
       ],
       "Added": "2009-07-29",
@@ -88357,6 +88396,7 @@
       "Type": "Language",
       "SubTag": "ygm",
       "Description": [
+        "Tanda",
         "Yagomi"
       ],
       "Added": "2009-07-29",
@@ -88837,6 +88877,7 @@
       "Type": "Language",
       "SubTag": "yla",
       "Description": [
+        "Ulwa (Papua New Guinea)",
         "Yaul"
       ],
       "Added": "2009-07-29",
@@ -88859,7 +88900,10 @@
       "Type": "Language",
       "SubTag": "yle",
       "Description": [
-        "Yele"
+        "Yeli Dnye",
+        "Rossel",
+        "Yele",
+        "Yeletnye"
       ],
       "Added": "2009-07-29",
       "Scope": "None",
@@ -92988,10 +93032,11 @@
       "Type": "ExtLanguage",
       "SubTag": "asw",
       "Description": [
-        "Australian Aborigines Sign Language"
+        "Australian Indigenous Sign Languages"
       ],
       "Added": "2009-07-29",
       "Scope": "None",
+      "Deprecated": "2026-11-28",
       "Comments": [],
       "Prefix": [
         "sgn"
@@ -93737,6 +93782,20 @@
         "sgn"
       ],
       "PreferredValue": "fcs"
+    },
+    {
+      "Type": "ExtLanguage",
+      "SubTag": "fjs",
+      "Description": [
+        "Fiji Sign Language"
+      ],
+      "Added": "2026-11-28",
+      "Scope": "None",
+      "Comments": [],
+      "Prefix": [
+        "sgn"
+      ],
+      "PreferredValue": "fjs"
     },
     {
       "Type": "ExtLanguage",
@@ -94972,7 +95031,9 @@
       "Type": "ExtLanguage",
       "SubTag": "nan",
       "Description": [
-        "Min Nan Chinese"
+        "Min Nan Chinese",
+        "Taigi",
+        "Taiwanese"
       ],
       "Added": "2009-07-29",
       "Scope": "None",
@@ -102298,6 +102359,22 @@
     },
     {
       "Type": "Variant",
+      "SubTag": "1995",
+      "Description": [
+        "Uzbek Latin orthography of 1995"
+      ],
+      "Added": "2026-11-18",
+      "Scope": "None",
+      "Comments": [
+        "Uzbek Latin orthography with the digraphs sh and ch and the letters o\u02BB and g\u02BB"
+      ],
+      "Prefix": [
+        "uz",
+        "uz-Latn"
+      ]
+    },
+    {
+      "Type": "Variant",
       "SubTag": "1996",
       "Description": [
         "German orthography of 1996"
@@ -102307,6 +102384,22 @@
       "Comments": [],
       "Prefix": [
         "de"
+      ]
+    },
+    {
+      "Type": "Variant",
+      "SubTag": "2026",
+      "Description": [
+        "Uzbek Latin orthography of 2026"
+      ],
+      "Added": "2026-11-18",
+      "Scope": "None",
+      "Comments": [
+        "Uzbek Latin orthography with the letters \u00F6, \u011F, \u015F and \u00E7 in place of o\u02BB, g\u02BB, sh and ch"
+      ],
+      "Prefix": [
+        "uz",
+        "uz-Latn"
       ]
     },
     {

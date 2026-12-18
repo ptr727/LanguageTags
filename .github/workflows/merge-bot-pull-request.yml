@@ -18,7 +18,7 @@ jobs:
 
   merge-bot:
     name: Merge bot pull request job
-    uses: ptr727/ProjectTemplate/.github/workflows/merge-bot-task.yml@6099f2749f4a5ad6c9060697f7ecb7fb882de140 # 2.0.1815
+    uses: ptr727/ProjectTemplate/.github/workflows/merge-bot-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     # The repository-wide auto-delete stays off, so the task deletes each merged bot head branch instead.
     with:
       delete-branch: true

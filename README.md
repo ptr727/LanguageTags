@@ -16,6 +16,8 @@ C# .NET library for ISO 639-2, ISO 639-3, RFC 5646 / BCP 47 language tags.
 
 ### Releases <!-- omit from toc -->
 
+A release ships when an automated dependency or code-generation update to the package inputs reaches `main`, or on demand when the maintainer dispatches one.
+
 [![GitHub Release][releaseversion-shield]][releases-link]\
 [![GitHub Pre-Release][prereleaseversion-shield]][releases-link]\
 [![NuGet Release][nugetreleaseversion-shield]][nuget-link]

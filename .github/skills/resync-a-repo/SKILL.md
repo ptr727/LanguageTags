@@ -43,7 +43,9 @@ anything else. The finding kind names the procedure the repo is owed.
 
 Fetch a hub checkout of your own immediately before reading it, since a stale clone
 answers confidently instead of failing. Check out `main`, or `develop` while the target's registry entry has
-merged there but not yet reached `main`. This follows section 1 of the hub-only `RESYNC.md`.
+merged there but not yet reached `main`.
+Fast-forward the checked-out branch with `git pull --ff-only`, since a fetch leaves an existing local branch where it was.
+This follows section 1 of the hub-only `RESYNC.md`.
 That file is fetched with the hub rather than present in a carrier. Never do the resync's own work in a checkout another task
 may be using, the maintainer's own primary checkout included, even one that looks current. For the
 hub and for the target repo alike, create a worktree of your own off that base clone and work

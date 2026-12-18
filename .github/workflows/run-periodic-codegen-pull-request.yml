@@ -22,7 +22,7 @@ jobs:
 
   run-codegen:
     name: Run codegen and pull request job
-    uses: ptr727/ProjectTemplate/.github/workflows/run-codegen-pull-request-task.yml@6099f2749f4a5ad6c9060697f7ecb7fb882de140 # 2.0.1815
+    uses: ptr727/ProjectTemplate/.github/workflows/run-codegen-pull-request-task.yml@417a4aef12d2780c7e92d8663422ce12009f0042 # 2.0.1828
     secrets:
       CODEGEN_APP_CLIENT_ID: ${{ secrets.CODEGEN_APP_CLIENT_ID }}
       CODEGEN_APP_PRIVATE_KEY: ${{ secrets.CODEGEN_APP_PRIVATE_KEY }}

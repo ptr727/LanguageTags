@@ -171,17 +171,24 @@ def main(argv: list[str]) -> int:
     commit = resolve_main_commit() if hub_path in COMPANIONS else None
     ref = commit or "main"
     if hub_path in COMPANIONS and not is_prose_gate:
-        print(f"hub_fetch_run: running {hub_path} from {HUB_REPO}@{ref}.", file=sys.stderr)
+        print(
+            f"hub_fetch_run: running {hub_path} from {HUB_REPO}@{ref}.",
+            file=sys.stderr,
+        )
     uv = shutil.which("uv")
     if uv is None:
-        print("hub_fetch_run: uv is not on PATH, so the gate did not run.", file=sys.stderr)
+        print(
+            "hub_fetch_run: uv is not on PATH, so the gate did not run.",
+            file=sys.stderr,
+        )
         return 1
     env = dict(os.environ)
     if is_prose_gate and not env.get(PROVENANCE_VAR, "").strip():
         if commit:
-            env[PROVENANCE_VAR] = f"{HUB_REPO}@{commit} (hub_fetch_run.py main)"
+            provenance = f"{commit} (hub_fetch_run.py main)"
         else:
-            env[PROVENANCE_VAR] = f"{HUB_REPO}@main (hub_fetch_run.py, commit unresolved)"
+            provenance = "main (hub_fetch_run.py, commit unresolved)"
+        env[PROVENANCE_VAR] = f"{HUB_REPO}@{provenance}"
     with tempfile.TemporaryDirectory() as scratch:
         paths = (*COMPANIONS.get(hub_path, ()), hub_path)
         try:
@@ -195,7 +202,10 @@ def main(argv: list[str]) -> int:
                 print("hub_fetch_run: the gate did not run.", file=sys.stderr)
                 return 1
         except FetchError as exc:
-            print(f"hub_fetch_run: could not fetch {exc.url}: {exc.cause}", file=sys.stderr)
+            print(
+                f"hub_fetch_run: could not fetch {exc.url}: {exc.cause}",
+                file=sys.stderr,
+            )
             print("hub_fetch_run: the gate did not run.", file=sys.stderr)
             return 1
         # A file keeps its hub-relative path, so a sys.path entry derived from it stays in here.
@@ -205,13 +215,21 @@ def main(argv: list[str]) -> int:
             target.write_bytes(content)
         script = Path(scratch) / hub_path
         cmd = [uv, "run", "--no-project", "--script", str(script), *script_args]
-        child = subprocess.Popen(cmd, env=env)
+        child: subprocess.Popen[bytes] | None = None
         try:
+            held.append(True)
+            child = subprocess.Popen(cmd, env=env)
+            held.clear()
+            if received:
+                raise KeyboardInterrupt
             return child.wait()
         finally:
-            stop(child)
+            held.clear()
+            if child is not None:
+                stop(child)
 
 
+held: list[bool] = []
 # The first signal the handler took, where one interrupted the run.
 received: list[int] = []
 
@@ -222,11 +240,14 @@ def on_signal(signum: int, frame: FrameType | None) -> None:
     A later signal is passed over, since it would cut the unwinding short. One is the SIGTERM that
     `uv run` forwards to a process group the terminal's SIGINT already reached.
     A later signal can start inside this handler, so a call from this frame returns too.
+    While `held` is set the signal is only recorded, and `main` raises it once the child is set.
+    A raise before `child` is set would lose a child already started, and nothing would stop it.
     """
     if received or (frame is not None and frame.f_code is on_signal.__code__):
         return
     received.append(signum)
-    raise KeyboardInterrupt
+    if not held:
+        raise KeyboardInterrupt
 
 
 def run(argv: list[str]) -> int | signal.Signals:

@@ -282,7 +282,7 @@ public sealed partial class UnM49Data
         return;
 
         ConfiguredTaskAwaitable WriteLineAsync(string value) =>
-            writer.WriteLineAsync(value).ConfigureAwait(false);
+            writer.WriteLineAsync(value.AsMemory(), cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>

@@ -252,7 +252,7 @@ public sealed partial class Rfc5646Data
         return;
 
         ConfiguredTaskAwaitable WriteLineAsync(string value) =>
-            writer.WriteLineAsync(value).ConfigureAwait(false);
+            writer.WriteLineAsync(value.AsMemory(), cancellationToken).ConfigureAwait(false);
     }
 
     internal sealed class Parser

@@ -62,7 +62,7 @@ public class Rfc5646Tests : SingleInstanceFixture
         string tempFile = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.json");
         try
         {
-            await rfc5646.SaveJsonAsync(tempFile);
+            await rfc5646.SaveJsonAsync(tempFile, TestContext.Current.CancellationToken);
             Rfc5646Data roundTrip = await Rfc5646Data.FromJsonAsync(tempFile);
             _ = roundTrip.Should().NotBeNull();
             _ = roundTrip.RecordList.Length.Should().Be(rfc5646.RecordList.Length);
@@ -157,7 +157,7 @@ public class Rfc5646Tests : SingleInstanceFixture
         string tempFile = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.cs");
         try
         {
-            await fromData.SaveCodeAsync(tempFile);
+            await fromData.SaveCodeAsync(tempFile, TestContext.Current.CancellationToken);
             string code = await File.ReadAllTextAsync(tempFile);
 
             // Emitted code must parse as valid C# (catches literal/escaping regressions)

@@ -499,6 +499,15 @@ bullet calls identifying data.
      to the hub.
    - A `pre-existing` finding on a canonical Markdown unit keeps the per-unit tracker
      `pr-review-conduct` "Merge Gate" item 3 describes, since that already costs one link per unit.
+   - A question for the maintainer, or a fix that belongs to another repository, is not recorded
+     by the test below. The question takes outcome 3 or "Escalate to the maintainer when",
+     whichever fits. The fix declines under outcome 2. It is filed there where `GOVERNANCE.md`
+     "Repository Boundaries and Write Safety" and the session's own scope both allow that write.
+     It goes to the maintainer otherwise. Where work here waits on that fix, it also takes the
+     local record `GOVERNANCE.md` "Durable Knowledge and Self-Improvement" requires of a blocker
+     filed elsewhere. A deferral noted
+     only in a thread is lost the moment the PR merges, so each of these leaves its record where
+     its outcome says.
    - Every other finding is recorded by one test. **Can you name an input or a state, and the
      wrong result it produces today?** Yes means it breaks, and it is filed once as an issue of
      its own. No means it works today and could be better, and it takes one line on the
@@ -547,15 +556,6 @@ bullet calls identifying data.
      is promoted to an issue of its own that the line links, once it breaks something or needs a
      decision. An issue found to describe only an improvement becomes a ledger line and closes
      with a pointer to it.
-   - Nothing else is recorded this way. A question for the maintainer takes outcome 3 or
-     "Escalate to the maintainer when", whichever fits. A fix that belongs to another repository
-     declines under outcome 2. It is filed there where `GOVERNANCE.md` "Repository Boundaries and
-     Write Safety" and the session's own scope both allow that write. It goes to the maintainer
-     otherwise. Where work here waits
-     on that fix, it also
-     takes the local record `GOVERNANCE.md` "Durable Knowledge and Self-Improvement" requires of
-     a blocker filed elsewhere. A deferral noted only in a thread is lost the
-     moment the PR merges, so each of these leaves its record where its outcome says.
 
    The seat disposing of a finding records it before the merge. That seat is a local pass's
    driver, `drive-pr`, or a dispatched worker. The body names each recorded finding under
@@ -572,9 +572,10 @@ bullet calls identifying data.
    sweep leaves unfixed takes the bullet a `pre-existing` finding would take. An issue or a
    ledger line goes in the repository where the fix has to land. For a finding against carried
    content, that is the repository authoring the content rather than the one carrying it. A
-   record filed where nobody may make the fix is a deferral nobody can close. A final report or
-   a handoff cites the issue or the ledger line holding each finding and each deferred item it
-   names. An item it cannot cite is a defect in the report. The ledger exists because filing
+   record filed where nobody may make the fix is a deferral nobody can close. Where a final report
+   or a handoff names a finding this outcome records in an issue or a ledger line, it cites that
+   record. The issue the cross-repository bullet above files, and the local blocker record it
+   requires, are such records. Naming one without that citation is a defect in the report. The ledger exists because filing
    every finding as an issue of its own is the expensive path. From 2026-10-16 to 2026-10-23, 108
    of 329 non-handoff issues filed across four fleet repositories carried `pre-existing`. Each
    one costs a lane, a pull request, and a review once worked. A fix inside a pull request
@@ -607,7 +608,7 @@ never against its confidence label. Classify before responding:
   opinion. Fix it, extending the existing helper where this repository holds it, and move the
   class's sites in the touched files onto it. The other sites take outcome 1's class sweep, as
   any sibling does. An extension a helper in another
-  repository needs takes outcome 4's last bullet.
+  repository needs takes outcome 4's bullet for a fix that belongs to another repository.
 - **Style or convention**. If the cited rule matches the existing tree, fix the code. If the rule
   contradicts the tree or industry norm, **fix the rule, not the code**. Take such a rule to the
   maintainer (outcome 5) rather than bouncing the same code across rounds.

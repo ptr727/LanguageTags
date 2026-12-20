@@ -61,7 +61,7 @@ public sealed class Iso6392Tests : SingleInstanceFixture
         string tempFile = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.json");
         try
         {
-            await iso6392.SaveJsonAsync(tempFile);
+            await iso6392.SaveJsonAsync(tempFile, TestContext.Current.CancellationToken);
             Iso6392Data roundTrip = await Iso6392Data.FromJsonAsync(tempFile);
             _ = roundTrip.Should().NotBeNull();
             _ = roundTrip.RecordList.Length.Should().Be(iso6392.RecordList.Length);
@@ -141,7 +141,7 @@ public sealed class Iso6392Tests : SingleInstanceFixture
         string tempFile = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.cs");
         try
         {
-            await fromData.SaveCodeAsync(tempFile);
+            await fromData.SaveCodeAsync(tempFile, TestContext.Current.CancellationToken);
             string code = await File.ReadAllTextAsync(tempFile);
 
             // Emitted code must parse as valid C# (catches literal/escaping regressions)

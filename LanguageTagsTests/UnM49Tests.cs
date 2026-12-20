@@ -57,7 +57,7 @@ public sealed class UnM49Tests : SingleInstanceFixture
         string tempFile = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.json");
         try
         {
-            await unM49.SaveJsonAsync(tempFile);
+            await unM49.SaveJsonAsync(tempFile, TestContext.Current.CancellationToken);
             UnM49Data roundTrip = await UnM49Data.FromJsonAsync(tempFile);
             _ = roundTrip.Should().NotBeNull();
             _ = roundTrip.RecordList.Length.Should().Be(unM49.RecordList.Length);
@@ -141,7 +141,7 @@ public sealed class UnM49Tests : SingleInstanceFixture
         string tempFile = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.cs");
         try
         {
-            await fromData.SaveCodeAsync(tempFile);
+            await fromData.SaveCodeAsync(tempFile, TestContext.Current.CancellationToken);
             string code = await File.ReadAllTextAsync(tempFile);
 
             // Emitted code must parse as valid C# (catches literal/escaping regressions)

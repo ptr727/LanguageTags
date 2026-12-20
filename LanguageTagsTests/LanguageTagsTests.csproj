@@ -23,4 +23,11 @@
   <ItemGroup>
     <ProjectReference Include="..\LanguageTags\LanguageTags.csproj" />
   </ItemGroup>
+  <!-- The codegen tool targets only net11.0, so the test that runs it as a child process exists only in the net11.0 build. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <ProjectReference Include="..\LanguageTagsCreate\LanguageTagsCreate.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net11.0'">
+    <Compile Remove="SignalTests.cs" />
+  </ItemGroup>
 </Project>

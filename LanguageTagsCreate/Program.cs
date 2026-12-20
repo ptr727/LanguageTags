@@ -10,6 +10,9 @@ internal sealed class Program(
 
     internal static async Task<int> Main(string[] args)
     {
+        // The lifetime owner comes first so a signal at any point after this is handled
+        Lifetime lifetime = new();
+        int exitCode;
         try
         {
             // Parse commandline
@@ -20,29 +23,41 @@ internal sealed class Program(
             // Bypass startup for errors or help and version commands
             if (CommandLine.BypassStartup(commandLine.Result))
             {
-                return await commandLine.Result.InvokeAsync().ConfigureAwait(false);
+                exitCode = await commandLine
+                    .Result.InvokeAsync(cancellationToken: lifetime.StopToken)
+                    .ConfigureAwait(false);
             }
+            else
+            {
+                // Create logger
+                Log.Logger = LoggerFactory.Create(
+                    commandLine.CreateOptions(commandLine.Result).LogOptions
+                );
+                ILoggerFactory loggerFactory = LoggerFactory.CreateLoggerFactory();
+                LogOptions.SetFactory(loggerFactory);
+                Utilities.LogOptions.SetFactory(loggerFactory);
 
-            // Create logger
-            Log.Logger = LoggerFactory.Create(
-                commandLine.CreateOptions(commandLine.Result).LogOptions
-            );
-            ILoggerFactory loggerFactory = LoggerFactory.CreateLoggerFactory();
-            LogOptions.SetFactory(loggerFactory);
-            Utilities.LogOptions.SetFactory(loggerFactory);
-
-            // Invoke command
-            Log.Logger.LogOverrideContext().Information("Starting: {Args}", args);
-            return await commandLine.Result.InvokeAsync().ConfigureAwait(false);
+                // Invoke command
+                Log.Logger.LogOverrideContext().Information("Starting: {Args}", args);
+                exitCode = await commandLine
+                    .Result.InvokeAsync(cancellationToken: lifetime.StopToken)
+                    .ConfigureAwait(false);
+            }
+        }
+        catch (OperationCanceledException) when (lifetime.StopRequested)
+        {
+            Log.Information("Stopped before the run finished");
+            exitCode = Lifetime.ErrorExitCode;
         }
         catch (Exception ex) when (Log.Logger.LogAndHandle(ex))
         {
-            return 1;
+            exitCode = Lifetime.ErrorExitCode;
         }
         finally
         {
             await Log.CloseAndFlushAsync().ConfigureAwait(false);
         }
+        return lifetime.Exit(exitCode);
     }
 
     internal async Task<int> ExecuteAsync()
@@ -83,6 +98,11 @@ internal sealed class Program(
             await createTagData.GenerateCodeAsync().ConfigureAwait(false);
 
             return 0;
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // A stop is not a failure, Main logs it once and picks the exit status
+            throw;
         }
         catch (Exception ex) when (Log.Logger.LogAndHandle(ex))
         {

@@ -15,7 +15,7 @@ The repository selects the .NET 11 line, since `ProcessStartInfo.StartDetached` 
 
 ## The Lifetime Owner
 
-`Exit` is the one exit decision. `Main` calls it last, after the log is flushed, and it also tells a waiting Windows close or shutdown handler that cleanup finished. Once `Exit` finds no fault and no signal recorded, a later signal is not cancelled, so it takes its default action. After a fault, a later signal is recorded and the fault still decides the exit. The Windows console close and shutdown handlers wait for cleanup even when another stop came first, and the kill bound is armed once. The token sources are never disposed, which is what the CA1001 suppression records.
+`Exit` is the one exit decision. `Main` calls it last, after the log is flushed, and it also tells a waiting Windows close or shutdown handler that cleanup finished. Once `Exit` finds no fault and no signal recorded, a later signal is not cancelled, so it takes its default action. Every counted signal checks that decision first, so no repeat signal escapes it. After a fault, a later signal is recorded and the fault still decides the exit. The Windows console close and shutdown handlers wait for cleanup even when another stop came first, and the kill bound is armed once. The token sources are never disposed, which is what the CA1001 suppression records.
 
 ```csharp
 using System.Runtime.InteropServices;
@@ -124,20 +124,6 @@ internal sealed partial class Lifetime
                 _ = _cleanupDone.Wait(TimeSpan.FromSeconds(4));
                 return;
             }
-            int count = Interlocked.Increment(ref _stopCount);
-            if (count >= 3)
-            {
-                Log.Warning("{Signal} received a third time, ending now", context.Signal);
-                _kill.Cancel();
-                return;
-            }
-            if (count == 2)
-            {
-                context.Cancel = true;
-                Log.Warning("{Signal} received again, killing tools", context.Signal);
-                _ = _kill.CancelAsync();
-                return;
-            }
             if (
                 Interlocked.CompareExchange(ref _signalNumber, SignalNumber(context.Signal), 0)
                 == ExitDecided
@@ -145,7 +131,20 @@ internal sealed partial class Lifetime
             {
                 return;
             }
+            int count = Interlocked.Increment(ref _stopCount);
+            if (count >= 3)
+            {
+                Log.Warning("{Signal} received a third time, ending now", context.Signal);
+                _kill.Cancel();
+                return;
+            }
             context.Cancel = true;
+            if (count == 2)
+            {
+                Log.Warning("{Signal} received again, killing tools", context.Signal);
+                _ = _kill.CancelAsync();
+                return;
+            }
             Log.Warning("{Signal} received, stopping", context.Signal);
             RequestStop();
         }

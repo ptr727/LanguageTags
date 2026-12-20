@@ -144,39 +144,31 @@ public sealed partial class Rfc5646Data
         }
     }
 
+    internal Task SaveJsonAsync(string fileName, CancellationToken cancellationToken) =>
+        AtomicFile.WriteAsync(
+            fileName,
+            (stream, token) =>
+                JsonSerializer.SerializeAsync(
+                    stream,
+                    this,
+                    LanguageJsonContext.Default.Rfc5646Data,
+                    token
+                ),
+            cancellationToken
+        );
+
+    internal Task SaveCodeAsync(string fileName, CancellationToken cancellationToken) =>
+        AtomicFile.WriteAsync(fileName, WriteCodeAsync, cancellationToken);
+
     [System.Diagnostics.CodeAnalysis.SuppressMessage(
         "Reliability",
         "CA2007:Consider calling ConfigureAwait on the awaited task",
         Justification = "https://github.com/dotnet/roslyn-analyzers/issues/7185"
     )]
-    internal async Task SaveJsonAsync(string fileName)
+    private async Task WriteCodeAsync(Stream stream, CancellationToken cancellationToken)
     {
-        await using FileStream fileStream = new(
-            fileName,
-            FileMode.Create,
-            FileAccess.Write,
-            FileShare.None,
-            4096,
-            FileOptions.Asynchronous | FileOptions.SequentialScan
-        );
-        await JsonSerializer
-            .SerializeAsync(fileStream, this, LanguageJsonContext.Default.Rfc5646Data)
-            .ConfigureAwait(false);
-    }
-
-    internal async Task SaveCodeAsync(string fileName)
-    {
-        using StreamWriter writer = new(
-            new FileStream(
-                fileName,
-                FileMode.Create,
-                FileAccess.Write,
-                FileShare.None,
-                4096,
-                FileOptions.Asynchronous | FileOptions.SequentialScan
-            ),
-            new UTF8Encoding(false)
-        )
+        // The atomic writer owns the stream, so the writer must leave it open.
+        await using StreamWriter writer = new(stream, new UTF8Encoding(false), leaveOpen: true)
         {
             NewLine = "\n",
         };
@@ -256,6 +248,7 @@ public sealed partial class Rfc5646Data
         await WriteLineAsync("            ],");
         await WriteLineAsync("        };");
         await WriteLineAsync("}");
+        await writer.FlushAsync(cancellationToken);
         return;
 
         ConfiguredTaskAwaitable WriteLineAsync(string value) =>

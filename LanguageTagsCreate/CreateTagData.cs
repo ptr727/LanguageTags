@@ -98,25 +98,25 @@ internal sealed class CreateTagData(
         _iso6392 = await Iso6392Data.FromDataAsync(_iso6392DataFile).ConfigureAwait(false);
         _iso6392JsonFile = Path.Combine(dataDirectory, Iso6392Data.DataFileName + ".json");
         Log.Information("Writing ISO 639-2 data to {JsonPath}", _iso6392JsonFile);
-        await _iso6392.SaveJsonAsync(_iso6392JsonFile).ConfigureAwait(false);
+        await _iso6392.SaveJsonAsync(_iso6392JsonFile, cancellationToken).ConfigureAwait(false);
 
         Log.Information("Converting ISO 639-3 data to JSON ...");
         _iso6393 = await Iso6393Data.FromDataAsync(_iso6393DataFile).ConfigureAwait(false);
         _iso6393JsonFile = Path.Combine(dataDirectory, Iso6393Data.DataFileName + ".json");
         Log.Information("Writing ISO 639-3 data to {JsonPath}", _iso6393JsonFile);
-        await _iso6393.SaveJsonAsync(_iso6393JsonFile).ConfigureAwait(false);
+        await _iso6393.SaveJsonAsync(_iso6393JsonFile, cancellationToken).ConfigureAwait(false);
 
         Log.Information("Converting RFC 5646 data to JSON ...");
         _rfc5646 = await Rfc5646Data.FromDataAsync(_rfc5646DataFile).ConfigureAwait(false);
         _rfc5646JsonFile = Path.Combine(dataDirectory, Rfc5646Data.DataFileName + ".json");
         Log.Information("Writing RFC 5646 data to {JsonPath}", _rfc5646JsonFile);
-        await _rfc5646.SaveJsonAsync(_rfc5646JsonFile).ConfigureAwait(false);
+        await _rfc5646.SaveJsonAsync(_rfc5646JsonFile, cancellationToken).ConfigureAwait(false);
 
         Log.Information("Converting UN M.49 data to JSON ...");
         _unM49 = await UnM49Data.FromDataAsync(_unM49DataFile).ConfigureAwait(false);
         _unM49JsonFile = Path.Combine(dataDirectory, UnM49Data.DataFileName + ".json");
         Log.Information("Writing UN M.49 data to {JsonPath}", _unM49JsonFile);
-        await _unM49.SaveJsonAsync(_unM49JsonFile).ConfigureAwait(false);
+        await _unM49.SaveJsonAsync(_unM49JsonFile, cancellationToken).ConfigureAwait(false);
 
         Log.Information("Data files converted to JSON successfully.");
     }
@@ -134,22 +134,22 @@ internal sealed class CreateTagData(
         Log.Information("Generating ISO 639-2 code ...");
         _iso6392CodeFile = Path.Combine(codeDirectory, nameof(Iso6392Data) + "Gen.cs");
         Log.Information("Writing ISO 639-2 code to {CodePath}", _iso6392CodeFile);
-        await _iso6392.SaveCodeAsync(_iso6392CodeFile).ConfigureAwait(false);
+        await _iso6392.SaveCodeAsync(_iso6392CodeFile, cancellationToken).ConfigureAwait(false);
 
         Log.Information("Generating ISO 639-3 code ...");
         _iso6393CodeFile = Path.Combine(codeDirectory, nameof(Iso6393Data) + "Gen.cs");
         Log.Information("Writing ISO 639-3 code to {CodePath}", _iso6393CodeFile);
-        await _iso6393.SaveCodeAsync(_iso6393CodeFile).ConfigureAwait(false);
+        await _iso6393.SaveCodeAsync(_iso6393CodeFile, cancellationToken).ConfigureAwait(false);
 
         Log.Information("Generating RFC 5646 code ...");
         _rfc5646CodeFile = Path.Combine(codeDirectory, nameof(Rfc5646Data) + "Gen.cs");
         Log.Information("Writing RFC 5646 code to {CodePath}", _rfc5646CodeFile);
-        await _rfc5646.SaveCodeAsync(_rfc5646CodeFile).ConfigureAwait(false);
+        await _rfc5646.SaveCodeAsync(_rfc5646CodeFile, cancellationToken).ConfigureAwait(false);
 
         Log.Information("Generating UN M.49 code ...");
         _unM49CodeFile = Path.Combine(codeDirectory, nameof(UnM49Data) + "Gen.cs");
         Log.Information("Writing UN M.49 code to {CodePath}", _unM49CodeFile);
-        await _unM49.SaveCodeAsync(_unM49CodeFile).ConfigureAwait(false);
+        await _unM49.SaveCodeAsync(_unM49CodeFile, cancellationToken).ConfigureAwait(false);
 
         Log.Information("Code files generated successfully.");
     }
@@ -166,15 +166,9 @@ internal sealed class CreateTagData(
             .GetStreamAsync(uri, cancellationToken)
             .ConfigureAwait(false);
 
-        using FileStream fileStream = new(
-            fileName,
-            FileMode.Create,
-            FileAccess.Write,
-            FileShare.None,
-            8192,
-            FileOptions.Asynchronous | FileOptions.SequentialScan
-        );
-
-        await httpStream.CopyToAsync(fileStream, cancellationToken).ConfigureAwait(false);
+        // Write beside the target and rename, so an interrupted download never leaves a truncated data file.
+        await AtomicFile
+            .WriteAsync(fileName, httpStream.CopyToAsync, cancellationToken)
+            .ConfigureAwait(false);
     }
 }

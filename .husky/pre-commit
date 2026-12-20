@@ -34,10 +34,20 @@ hub_fetch_run="$PWD/hub_fetch_run.py"
 # An interrupt stops the running tool, removes the list file, and re-raises the signal, per CODESTYLE.md "Interrupts in Shell".
 # This is POSIX sh, so the trap removes the file itself, since dash runs no EXIT trap when the re-raised signal ends it.
 staged=""
-child=""
+reaped=""
 interrupted() {
-    if [ -n "$child" ]; then
+    child=${!:-}
+    if [ "$child" != "$reaped" ]; then
         kill "$child" 2>/dev/null || :
+        # The bound is 15 seconds, past hub_fetch_run.py's own 10-second STOP_TIMEOUT, so its stop and cleanup finish first.
+        polls=0
+        while kill -0 "$child" 2>/dev/null && [ "$polls" -lt 150 ]; do
+            sleep 0.1 || :
+            polls=$((polls + 1))
+        done
+        if kill -0 "$child" 2>/dev/null; then
+            kill -s KILL "$child" 2>/dev/null || :
+        fi
         wait "$child" || :
     fi
     if [ -n "$staged" ]; then
@@ -48,8 +58,8 @@ interrupted() {
     kill -s "$1" "$$"
 }
 trap 'if [ -n "$staged" ]; then rm -f "$staged"; fi' EXIT
-trap 'interrupted INT; exit 130' INT
-trap 'interrupted TERM; exit 143' TERM
+trap "trap '' INT TERM; interrupted INT; exit 130" INT
+trap "trap '' INT TERM; interrupted TERM; exit 143" TERM
 
 # The hub_fetch_run.py step runs in the background and is waited for, since a trap runs only once a foreground command returns.
 # It stops the gate it starts when the trap stops it.
@@ -58,10 +68,9 @@ trap 'interrupted TERM; exit 143' TERM
 # In the background that tool would ignore SIGINT, and the trap's SIGTERM would reach it only through a launcher that forwards it.
 run_child() {
     "$@" &
-    child=$!
     status=0
-    wait "$child" || status=$?
-    child=""
+    wait "$!" || status=$?
+    reaped=$!
     return "$status"
 }
 

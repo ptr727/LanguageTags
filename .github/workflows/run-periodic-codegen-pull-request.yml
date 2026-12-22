@@ -1,28 +1,31 @@
 name: Run daily codegen and pull request action
 
-# Daily check for upstream language-data changes.
-# The hub task regenerates the data through this repository's own codegen hook and opens a pull request per branch only when it changed.
-# The merge-bot auto-merges that pull request.
-# On the main leg the changed data is a shipped input pushed by a bot, so the publisher then releases it.
-# On the develop leg nothing publishes, since the publisher's push trigger is main-only and a develop prerelease is dispatch-only.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 4 * * *'
 
-# GOVERNANCE.md "Workflow YAML Conventions" Concurrency exception (5).
-concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: true
-
-# Every write in the called workflow uses the App token, so GITHUB_TOKEN gets no scope.
 permissions: {}
 
 jobs:
 
-  run-codegen:
-    name: Run codegen and pull request job
-    uses: ptr727/ProjectTemplate/.github/workflows/run-codegen-pull-request-task.yml@6bf16a4500b71f96774158b2339aa2cebdfe73e1 # 2.0.1868
-    secrets:
-      CODEGEN_APP_CLIENT_ID: ${{ secrets.CODEGEN_APP_CLIENT_ID }}
-      CODEGEN_APP_PRIVATE_KEY: ${{ secrets.CODEGEN_APP_PRIVATE_KEY }}
+  probe:
+    name: Probe App pull request creation job
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+
+      - name: Generate GitHub App token step
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.CODEGEN_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CODEGEN_APP_PRIVATE_KEY }}
+
+      - name: Open and close a draft pull request step
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -Eeuo pipefail
+          url="$(gh pr create --draft --base develop --head probe/app-pr-creation --title "Probe App Pull Request Creation" --body "Checks that the codegen App can open a pull request under the collaborators-only policy. Closed at once, never merged.")"
+          echo "opened $url"
+          gh pr close "$url"

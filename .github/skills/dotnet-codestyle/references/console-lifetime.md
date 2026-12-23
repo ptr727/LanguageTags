@@ -17,6 +17,8 @@ The repository selects the .NET 11 line, since `ProcessStartInfo.StartDetached` 
 
 `Exit` is the one exit decision. `Main` calls it last, after the log is flushed, and it also tells a waiting Windows close or shutdown handler that cleanup finished. Once `Exit` finds no fault and no signal recorded, a later signal is not cancelled, so it takes its default action. Every counted signal checks that decision first, so no repeat signal escapes it. After a fault, a later signal is recorded and the fault still decides the exit. The Windows console close and shutdown handlers wait for cleanup even when another stop came first, and the kill bound is armed once. The token sources are never disposed, which is what the CA1001 suppression records.
 
+`IsHangupIgnored` sets SIGHUP to `SIG_IGN` with libc `signal`, keeps the previous value, and restores it at once. The restore loses nothing, since System.Native installs a SIGHUP handler only when a registration for it is created, and none exists yet. A SIGHUP landing in the microseconds between the two calls is dropped, and hardening that was judged out of proportion. `sigaction` with a null new action reads the disposition with no window. Its struct layout differs between Linux and macOS, which a P/Invoke declaration would have to track.
+
 ```csharp
 using System.Runtime.InteropServices;
 using Serilog;
@@ -53,12 +55,16 @@ internal sealed partial class Lifetime
     {
         AppDomain.CurrentDomain.UnhandledException += OnUnhandledException;
         TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
-        _registrations =
+        List<PosixSignalRegistration> registrations =
         [
             PosixSignalRegistration.Create(PosixSignal.SIGINT, OnSignal),
             PosixSignalRegistration.Create(PosixSignal.SIGTERM, OnSignal),
-            PosixSignalRegistration.Create(PosixSignal.SIGHUP, OnSignal),
         ];
+        if (!IsHangupIgnored())
+        {
+            registrations.Add(PosixSignalRegistration.Create(PosixSignal.SIGHUP, OnSignal));
+        }
+        _registrations = [.. registrations];
     }
 
     public TimeSpan KillBound { get; set; } = TimeSpan.FromSeconds(5);
@@ -197,6 +203,19 @@ internal sealed partial class Lifetime
             PosixSignal.SIGTERM => 15,
             _ => throw new ArgumentOutOfRangeException(nameof(signal), signal, null),
         };
+
+    private static bool IsHangupIgnored()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            return false;
+        }
+        const nint ignore = 1;
+        int hangup = SignalNumber(PosixSignal.SIGHUP);
+        nint previous = SetSignalHandler(hangup, ignore);
+        _ = SetSignalHandler(hangup, previous);
+        return previous == ignore;
+    }
 
     [LibraryImport("libc", EntryPoint = "signal")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]

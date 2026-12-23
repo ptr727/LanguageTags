@@ -571,6 +571,8 @@ The third-party tools, libraries, and actions this project depends on.
 - [Qodo][qodo-link]: AI code review service.
 - [RFC 5646 language tags][rfc5646html-link]: Language tag standard.
 - [Serilog][serilog-link]: Structured logging library for .NET.
+- [ShellCheck][shellcheck-link]: Shell script linter.
+- [shfmt][shfmt-link]: Shell script formatter.
 - [System.CommandLine][systemcommandline-link]: Command-line parsing library for .NET.
 - [UN M.49 region codes][unm49-link]: Region code standard.
 - [uv][uv-link]: Python package and project manager.
@@ -695,6 +697,8 @@ Licensed under the [MIT License][license]\
 [rfc5646source-link]: https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry
 [rspeerlangcodes-link]: https://github.com/rspeer/langcodes
 [serilog-link]: https://serilog.net/
+[shellcheck-link]: https://www.shellcheck.net/
+[shfmt-link]: https://github.com/mvdan/sh
 [systemcommandline-link]: https://github.com/dotnet/command-line-api
 [unm49-link]: https://unstats.un.org/unsd/methodology/m49/
 [unm49source-link]: https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml

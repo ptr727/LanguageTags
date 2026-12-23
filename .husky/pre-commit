@@ -42,6 +42,11 @@ interrupted() {
         # The bound is 15 seconds, past hub_fetch_run.py's own 10-second STOP_TIMEOUT, so its stop and cleanup finish first.
         polls=0
         while kill -0 "$child" 2>/dev/null && [ "$polls" -lt 150 ]; do
+            # Dash drops a SIGTERM that the child takes before it resets the traps it inherited from this shell.
+            # The trap can run that early, right after `&`, so it sends SIGTERM once more a poll later.
+            if [ "$polls" -eq 1 ]; then
+                kill "$child" 2>/dev/null || :
+            fi
             sleep 0.1 || :
             polls=$((polls + 1))
         done
@@ -68,6 +73,7 @@ trap "trap '' INT TERM; interrupted TERM; exit 143" TERM
 # In the background that tool would ignore SIGINT, and the trap's SIGTERM would reach it only through a launcher that forwards it.
 run_child() {
     "$@" &
+    reaped=""
     status=0
     wait "$!" || status=$?
     reaped=$!

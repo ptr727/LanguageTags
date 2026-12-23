@@ -4,7 +4,7 @@ C# .NET library for ISO 639-2, ISO 639-3, RFC 5646 / BCP 47 language tags.
 
 ## Build and Distribution <!-- omit from toc -->
 
-- **Source Code**: [GitHub][github-link] - Source code, issues, discussions, and CI/CD pipelines.
+- **Source Code**: [GitHub][github-link] (source code, issues, and CI/CD pipelines).
 - **Versioned Releases**: [GitHub Releases][releases-link] - Version tagged source code and build artifacts.
 - **NuGet Packages** [NuGet Packages][nuget-link] - .NET libraries published to NuGet.org.
 
@@ -404,11 +404,10 @@ isValid = languageTag.IsValid; // true
 
 **General questions**:
 
-- Use the [Discussions][discussions-link] forum for general questions.
+- Use [Issues][issues-link] for general questions.
 
 **Bug reports**:
 
-- Ask in the [Discussions][discussions-link] forum if you are not sure if it is a bug.
 - Check the existing [Issues][issues-link] tracker for known problems.
 - If the issue is unique and a bug, file it in [Issues][issues-link], and include all pertinent steps to reproduce the issue.
 
@@ -572,6 +571,8 @@ The third-party tools, libraries, and actions this project depends on.
 - [Qodo][qodo-link]: AI code review service.
 - [RFC 5646 language tags][rfc5646html-link]: Language tag standard.
 - [Serilog][serilog-link]: Structured logging library for .NET.
+- [ShellCheck][shellcheck-link]: Shell script linter.
+- [shfmt][shfmt-link]: Shell script formatter.
 - [System.CommandLine][systemcommandline-link]: Command-line parsing library for .NET.
 - [UN M.49 region codes][unm49-link]: Region code standard.
 - [uv][uv-link]: Python package and project manager.
@@ -606,7 +607,6 @@ Licensed under the [MIT License][license]\
 
 [actions-link]: https://github.com/ptr727/LanguageTags/actions
 [commits-link]: https://github.com/ptr727/LanguageTags/commits/main
-[discussions-link]: https://github.com/ptr727/LanguageTags/discussions
 [github-link]: https://github.com/ptr727/LanguageTags
 [issues-link]: https://github.com/ptr727/LanguageTags/issues
 [nuget-link]: https://www.nuget.org/packages/ptr727.LanguageTags/
@@ -697,6 +697,8 @@ Licensed under the [MIT License][license]\
 [rfc5646source-link]: https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry
 [rspeerlangcodes-link]: https://github.com/rspeer/langcodes
 [serilog-link]: https://serilog.net/
+[shellcheck-link]: https://www.shellcheck.net/
+[shfmt-link]: https://github.com/mvdan/sh
 [systemcommandline-link]: https://github.com/dotnet/command-line-api
 [unm49-link]: https://unstats.un.org/unsd/methodology/m49/
 [unm49source-link]: https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml

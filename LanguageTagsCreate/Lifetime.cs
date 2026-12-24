@@ -1,5 +1,4 @@
 using System.Runtime.InteropServices;
-using Serilog;
 
 namespace ptr727.LanguageTags.Create;
 
@@ -169,6 +168,11 @@ internal sealed partial class Lifetime
         UnobservedTaskExceptionEventArgs e
     ) => Log.Error(e.Exception, "Unobserved task exception");
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage(
+        "Style",
+        "IDE0072:Populate switch",
+        Justification = "Only these signals are registered, and the discard arm throws on another"
+    )]
     private static int SignalNumber(PosixSignal signal) =>
         signal switch
         {

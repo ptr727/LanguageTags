@@ -13,7 +13,7 @@ public sealed partial class Rfc5646Data
     public static Rfc5646Data Create() =>
         new()
         {
-            FileDate = new DateOnly(2026, 11, 30),
+            FileDate = new DateOnly(2026, 12, 19),
             RecordList =
             [
                 new()
@@ -136529,6 +136529,21 @@ public sealed partial class Rfc5646Data
                     Description = [@"The Balanka dialect of Anii"],
                     Comments = [@"Balanka is one of 19 Anii dialects."],
                     Prefix = [@"blo"],
+                },
+                new()
+                {
+                    Type = Rfc5646Record.RecordType.Variant,
+                    SubTag = "barese",
+                    Added = new DateOnly(2026, 12, 19),
+                    SuppressScript = null,
+                    Scope = Rfc5646Record.RecordScope.None,
+                    MacroLanguage = null,
+                    Deprecated = null,
+                    PreferredValue = null,
+                    Tag = null,
+                    Description = [@"Barese dialect of Bari"],
+                    Comments = [],
+                    Prefix = [@"nap"],
                 },
                 new()
                 {

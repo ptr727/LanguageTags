@@ -1,5 +1,5 @@
 {
-  "FileDate": "2026-11-30",
+  "FileDate": "2026-12-19",
   "RecordList": [
     {
       "Type": "Language",
@@ -102632,6 +102632,19 @@
       ],
       "Prefix": [
         "blo"
+      ]
+    },
+    {
+      "Type": "Variant",
+      "SubTag": "barese",
+      "Description": [
+        "Barese dialect of Bari"
+      ],
+      "Added": "2026-12-19",
+      "Scope": "None",
+      "Comments": [],
+      "Prefix": [
+        "nap"
       ]
     },
     {

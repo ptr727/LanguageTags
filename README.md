@@ -402,12 +402,9 @@ isValid = languageTag.IsValid; // true
 - The [BCP47 language subtag lookup][r12asubtags-link] site offers convenient tag parsing and validation capabilities.
 - Refer to the [unit tests][tests-project] for examples, do note that tests may pass but not be complete or accurate per the RFC spec.
 
-**General questions**:
-
-- Use [Issues][issues-link] for general questions.
-
 **Bug reports**:
 
+- This repository takes bug reports only. See [`CONTRIBUTING.md`][contributing] for what a report needs.
 - Check the existing [Issues][issues-link] tracker for known problems.
 - If the issue is unique and a bug, file it in [Issues][issues-link], and include all pertinent steps to reproduce the issue.
 
@@ -428,6 +425,8 @@ isValid = languageTag.IsValid; // true
 
 ## Contributing
 
+- **Who contributes**:
+  - Only a collaborator, or one of the repository's own bots, opens a pull request, per [`CONTRIBUTING.md`][contributing].
 - **Branching workflow**:
   - The repo uses a two-branch model with ruleset-enforced merge methods.
   - Feature branch -> `develop` via **squash merge** (develop is kept linear).
@@ -618,6 +617,7 @@ Licensed under the [MIT License][license]\
 [codegen-project]: ./LanguageTagsCreate
 [codegen-workflow]: ./.github/workflows/run-periodic-codegen-pull-request.yml
 [codestyle]: ./CODESTYLE.md
+[contributing]: ./CONTRIBUTING.md
 [editorconfig]: ./.editorconfig
 [history]: ./HISTORY.md
 [iso6392-code]: ./LanguageTags/Iso6392DataGen.cs

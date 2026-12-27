@@ -24,6 +24,9 @@ public sealed partial class SignalTests
         exec env --default-signal=INT,QUIT "$@"
         """;
 
+    // An abort dumps core by default, and the test has no use for one.
+    private const string RunAppWithoutCoreDump = "ulimit -c 0\n" + RunApp;
+
     [Theory]
     [InlineData("INT", 2)]
     [InlineData("TERM", 15)]
@@ -35,117 +38,65 @@ public sealed partial class SignalTests
             return;
         }
 
-        DirectoryInfo solutionDirectory = Directory.CreateTempSubdirectory("SignalTests");
-        DirectoryInfo stateDirectory = Directory.CreateTempSubdirectory("SignalTests");
-        string dataDirectory = Path.Combine(solutionDirectory.FullName, "LanguageData");
-        string codeDirectory = Path.Combine(solutionDirectory.FullName, "LanguageTags");
-        _ = Directory.CreateDirectory(dataDirectory);
-        _ = Directory.CreateDirectory(codeDirectory);
-        string pidPath = Path.Combine(stateDirectory.FullName, "app.pid");
+        using CancellationTokenSource timeout = CreateTimeout();
+        await using StalledApp app = await StalledApp.StartAsync(RunApp, timeout.Token);
 
-        using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(
-            TestContext.Current.CancellationToken
-        );
-        timeout.CancelAfter(TimeSpan.FromSeconds(90));
-        CancellationToken cancellationToken = timeout.Token;
+        await app.SignalAsync(signalName, timeout.Token);
+        (string text, string error) = await app.WaitForExitAsync(timeout.Token);
 
-        // A proxy that accepts and never answers stalls the download without any real network access.
-        using TcpListener listener = new(IPAddress.Loopback, 0);
-        listener.Start();
-        List<TcpClient> clients = [];
-        Task accepting = AcceptAsync(listener, clients, cancellationToken);
-        Process? runner = null;
+        _ = text.Should().Contain($"STATUS signal={signalNumber} exit=0");
+        _ = text.Should().Contain("SIG" + signalName + " received");
+        _ = error.Should().NotContain("Unhandled exception");
+        app.AssertNothingLeftBehind();
+    }
+
+    [Fact]
+    public async Task Create_SignalDuringAnAbort_StillDiesByTheAbort()
+    {
+        if (!OperatingSystem.IsLinux())
+        {
+            Assert.Skip("The signal test needs env, perl and POSIX signals.");
+            return;
+        }
+
+        DirectoryInfo triggerDirectory = Directory.CreateTempSubdirectory("SignalTests");
         try
         {
-            string proxy = FormattableString.Invariant(
-                $"http://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}"
+            string trigger = Path.Combine(triggerDirectory.FullName, "throw");
+            using CancellationTokenSource timeout = CreateTimeout();
+            await using StalledApp app = await StalledApp.StartAsync(
+                RunAppWithoutCoreDump,
+                timeout.Token,
+                new()
+                {
+                    ["DOTNET_STARTUP_HOOKS"] = typeof(StartupHook).Assembly.Location,
+                    [StartupHook.TriggerVariable] = trigger,
+                }
             );
-            ProcessStartInfo startInfo = new("timeout")
-            {
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                UseShellExecute = false,
-                StandardOutputEncoding = Encoding.UTF8,
-            };
-            startInfo.ArgumentList.Add("120");
-            startInfo.ArgumentList.Add("perl");
-            startInfo.ArgumentList.Add("-e");
-            startInfo.ArgumentList.Add(RunAndReport);
-            startInfo.ArgumentList.Add("sh");
-            startInfo.ArgumentList.Add("-c");
-            startInfo.ArgumentList.Add(RunApp);
-            startInfo.ArgumentList.Add(pidPath);
-            startInfo.ArgumentList.Add(
-                Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet"
-            );
-            startInfo.ArgumentList.Add(
-                Path.Combine(AppContext.BaseDirectory, "LanguageTagsCreate.dll")
-            );
-            startInfo.ArgumentList.Add("--codepath");
-            startInfo.ArgumentList.Add(solutionDirectory.FullName);
-            foreach (
-                string name in new[] { "HTTPS_PROXY", "HTTP_PROXY", "https_proxy", "http_proxy" }
-            )
-            {
-                startInfo.Environment[name] = proxy;
-            }
-            foreach (string name in new[] { "NO_PROXY", "no_proxy", "ALL_PROXY", "all_proxy" })
-            {
-                _ = startInfo.Environment.Remove(name);
-            }
 
-            runner = Process.Start(startInfo);
-            _ = runner.Should().NotBeNull();
-            Task<string> error = runner.StandardError.ReadToEndAsync(cancellationToken);
+            await File.WriteAllTextAsync(trigger, string.Empty, timeout.Token);
+            await app.WaitForAbortAsync(timeout.Token);
+            // The stop ends the main path while the hook holds the abort open.
+            await app.SignalAsync("INT", timeout.Token);
+            (string text, string error) = await app.WaitForExitAsync(timeout.Token);
 
-            StringBuilder output = new();
-            while (!output.ToString().Contains(StartMarker, StringComparison.Ordinal))
-            {
-                string? line = await runner.StandardOutput.ReadLineAsync(cancellationToken);
-                _ = line.Should().NotBeNull("the app ended before it started its first download");
-                _ = output.AppendLine(line);
-            }
-
-            await RunAsync(
-                "kill",
-                [
-                    "-s",
-                    signalName,
-                    (await ReadPidAsync(pidPath, cancellationToken)).ToString(
-                        System.Globalization.CultureInfo.InvariantCulture
-                    ),
-                ],
-                cancellationToken
-            );
-            _ = output.Append(await runner.StandardOutput.ReadToEndAsync(cancellationToken));
-            await runner.WaitForExitAsync(cancellationToken);
-
-            string text = AnsiRegex().Replace(output.ToString(), string.Empty);
-            _ = text.Should().Contain($"STATUS signal={signalNumber} exit=0");
-            _ = text.Should().Contain("SIG" + signalName + " received");
-            _ = (await error.ConfigureAwait(true)).Should().NotContain("Unhandled exception");
-            _ = Directory.GetFileSystemEntries(dataDirectory).Should().BeEmpty();
-            _ = Directory.GetFileSystemEntries(codeDirectory).Should().BeEmpty();
+            _ = text.Should().Contain("STATUS signal=6 exit=0");
+            _ = error.Should().Contain("Unhandled exception").And.Contain(StartupHook.Message);
+            app.AssertNothingLeftBehind();
         }
         finally
         {
-            if (runner is not null)
-            {
-                if (!runner.HasExited)
-                {
-                    runner.Kill(true);
-                }
-                runner.Dispose();
-            }
-            listener.Stop();
-            await accepting.ConfigureAwait(true);
-            foreach (TcpClient client in clients)
-            {
-                client.Dispose();
-            }
-            solutionDirectory.Delete(true);
-            stateDirectory.Delete(true);
+            triggerDirectory.Delete(true);
         }
+    }
+
+    private static CancellationTokenSource CreateTimeout()
+    {
+        CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(
+            TestContext.Current.CancellationToken
+        );
+        timeout.CancelAfter(TimeSpan.FromSeconds(90));
+        return timeout;
     }
 
     [GeneratedRegex("\u001b\\[[0-9;]*m")]
@@ -198,5 +149,201 @@ public sealed partial class SignalTests
         _ = process.Should().NotBeNull();
         await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
         _ = process.ExitCode.Should().Be(0);
+    }
+
+    // The app as a child, stalled on its first download.
+    private sealed class StalledApp : IAsyncDisposable
+    {
+        private readonly DirectoryInfo _solutionDirectory = Directory.CreateTempSubdirectory(
+            "SignalTests"
+        );
+        private readonly DirectoryInfo _stateDirectory = Directory.CreateTempSubdirectory(
+            "SignalTests"
+        );
+        private readonly TcpListener _listener = new(IPAddress.Loopback, 0);
+        private readonly List<TcpClient> _clients = [];
+        private readonly StringBuilder _output = new();
+        private readonly TaskCompletionSource _aborting = new(
+            TaskCreationOptions.RunContinuationsAsynchronously
+        );
+        private Task _accepting = Task.CompletedTask;
+        private Task<string> _error = Task.FromResult(string.Empty);
+        private Process? _runner;
+
+        private string DataDirectory => Path.Combine(_solutionDirectory.FullName, "LanguageData");
+
+        private string CodeDirectory => Path.Combine(_solutionDirectory.FullName, "LanguageTags");
+
+        private string PidPath => Path.Combine(_stateDirectory.FullName, "app.pid");
+
+        public static async Task<StalledApp> StartAsync(
+            string shellScript,
+            CancellationToken cancellationToken,
+            Dictionary<string, string>? environment = null
+        )
+        {
+            StalledApp app = new();
+            try
+            {
+                await app.RunUntilStalledAsync(shellScript, environment, cancellationToken)
+                    .ConfigureAwait(false);
+                return app;
+            }
+            catch
+            {
+                await app.DisposeAsync().ConfigureAwait(false);
+                throw;
+            }
+        }
+
+        public async Task SignalAsync(string signalName, CancellationToken cancellationToken) =>
+            await RunAsync(
+                    "kill",
+                    [
+                        "-s",
+                        signalName,
+                        (
+                            await ReadPidAsync(PidPath, cancellationToken).ConfigureAwait(false)
+                        ).ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    ],
+                    cancellationToken
+                )
+                .ConfigureAwait(false);
+
+        public async Task WaitForAbortAsync(CancellationToken cancellationToken)
+        {
+            Task first = await Task.WhenAny(_aborting.Task, _error)
+                .WaitAsync(cancellationToken)
+                .ConfigureAwait(false);
+            _ = first
+                .Should()
+                .BeSameAs(_aborting.Task, "the app ended before it reported the exception");
+        }
+
+        public async Task<(string Output, string Error)> WaitForExitAsync(
+            CancellationToken cancellationToken
+        )
+        {
+            Process runner = _runner!;
+            _ = _output.Append(
+                await runner.StandardOutput.ReadToEndAsync(cancellationToken).ConfigureAwait(false)
+            );
+            await runner.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+            return (
+                AnsiRegex().Replace(_output.ToString(), string.Empty),
+                await _error.ConfigureAwait(false)
+            );
+        }
+
+        public void AssertNothingLeftBehind()
+        {
+            _ = Directory.GetFileSystemEntries(DataDirectory).Should().BeEmpty();
+            _ = Directory.GetFileSystemEntries(CodeDirectory).Should().BeEmpty();
+        }
+
+        public async ValueTask DisposeAsync()
+        {
+            if (_runner is not null)
+            {
+                if (!_runner.HasExited)
+                {
+                    _runner.Kill(true);
+                }
+                _runner.Dispose();
+            }
+            _listener.Dispose();
+            await _accepting.ConfigureAwait(false);
+            foreach (TcpClient client in _clients)
+            {
+                client.Dispose();
+            }
+            _solutionDirectory.Delete(true);
+            _stateDirectory.Delete(true);
+        }
+
+        private async Task RunUntilStalledAsync(
+            string shellScript,
+            Dictionary<string, string>? environment,
+            CancellationToken cancellationToken
+        )
+        {
+            _ = Directory.CreateDirectory(DataDirectory);
+            _ = Directory.CreateDirectory(CodeDirectory);
+
+            // A proxy that accepts and never answers stalls the download without any real network access.
+            _listener.Start();
+            _accepting = AcceptAsync(_listener, _clients, cancellationToken);
+            string proxy = FormattableString.Invariant(
+                $"http://127.0.0.1:{((IPEndPoint)_listener.LocalEndpoint).Port}"
+            );
+            ProcessStartInfo startInfo = new("timeout")
+            {
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                StandardOutputEncoding = Encoding.UTF8,
+            };
+            startInfo.ArgumentList.Add("120");
+            startInfo.ArgumentList.Add("perl");
+            startInfo.ArgumentList.Add("-e");
+            startInfo.ArgumentList.Add(RunAndReport);
+            startInfo.ArgumentList.Add("sh");
+            startInfo.ArgumentList.Add("-c");
+            startInfo.ArgumentList.Add(shellScript);
+            startInfo.ArgumentList.Add(PidPath);
+            startInfo.ArgumentList.Add(
+                Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet"
+            );
+            startInfo.ArgumentList.Add(
+                Path.Combine(AppContext.BaseDirectory, "LanguageTagsCreate.dll")
+            );
+            startInfo.ArgumentList.Add("--codepath");
+            startInfo.ArgumentList.Add(_solutionDirectory.FullName);
+            foreach (
+                string name in new[] { "HTTPS_PROXY", "HTTP_PROXY", "https_proxy", "http_proxy" }
+            )
+            {
+                startInfo.Environment[name] = proxy;
+            }
+            foreach (string name in new[] { "NO_PROXY", "no_proxy", "ALL_PROXY", "all_proxy" })
+            {
+                _ = startInfo.Environment.Remove(name);
+            }
+
+            foreach ((string name, string value) in environment ?? [])
+            {
+                startInfo.Environment[name] = value;
+            }
+
+            _runner = Process.Start(startInfo);
+            _ = _runner.Should().NotBeNull();
+            _error = ReadErrorAsync(_runner.StandardError, cancellationToken);
+
+            while (!_output.ToString().Contains(StartMarker, StringComparison.Ordinal))
+            {
+                string? line = await _runner
+                    .StandardOutput.ReadLineAsync(cancellationToken)
+                    .ConfigureAwait(false);
+                _ = line.Should().NotBeNull("the app ended before it started its first download");
+                _ = _output.AppendLine(line);
+            }
+        }
+
+        private async Task<string> ReadErrorAsync(
+            StreamReader reader,
+            CancellationToken cancellationToken
+        )
+        {
+            StringBuilder error = new();
+            while (await reader.ReadLineAsync(cancellationToken).ConfigureAwait(false) is { } line)
+            {
+                _ = error.AppendLine(line);
+                if (line.Contains("Unhandled exception", StringComparison.Ordinal))
+                {
+                    _ = _aborting.TrySetResult();
+                }
+            }
+            return error.ToString();
+        }
     }
 }

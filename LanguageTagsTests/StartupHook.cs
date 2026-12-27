@@ -1,10 +1,5 @@
 // The runtime runs this class in the app when DOTNET_STARTUP_HOOKS names this assembly.
 // It finds the class by this exact name, outside any namespace.
-[System.Diagnostics.CodeAnalysis.SuppressMessage(
-    "Design",
-    "CA1050:Declare types in namespaces",
-    Justification = "The runtime finds a startup hook only outside any namespace."
-)]
 internal static class StartupHook
 {
     internal const string TriggerVariable = "LANGUAGETAGS_TEST_THROW_TRIGGER";

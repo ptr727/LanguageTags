@@ -13,7 +13,7 @@ public sealed partial class Rfc5646Data
     public static Rfc5646Data Create() =>
         new()
         {
-            FileDate = new DateOnly(2026, 12, 19),
+            FileDate = new DateOnly(2026, 12, 29),
             RecordList =
             [
                 new()
@@ -137705,6 +137705,24 @@ public sealed partial class Rfc5646Data
                     ],
                     Comments = [],
                     Prefix = [@"vo"],
+                },
+                new()
+                {
+                    Type = Rfc5646Record.RecordType.Variant,
+                    SubTag = "oecher",
+                    Added = new DateOnly(2026, 12, 24),
+                    SuppressScript = null,
+                    Scope = Rfc5646Record.RecordScope.None,
+                    MacroLanguage = null,
+                    Deprecated = null,
+                    PreferredValue = null,
+                    Tag = null,
+                    Description = [@"Aachen dialect", @"Öcher Platt"],
+                    Comments =
+                    [
+                        @"Ripuarian dialect spoken in and around the city of Aachen, Germany.",
+                    ],
+                    Prefix = [@"ksh"],
                 },
                 new()
                 {

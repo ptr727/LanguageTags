@@ -1,5 +1,5 @@
 {
-  "FileDate": "2026-12-19",
+  "FileDate": "2026-12-29",
   "RecordList": [
     {
       "Type": "Language",
@@ -103648,6 +103648,22 @@
       "Comments": [],
       "Prefix": [
         "vo"
+      ]
+    },
+    {
+      "Type": "Variant",
+      "SubTag": "oecher",
+      "Description": [
+        "Aachen dialect",
+        "\u00D6cher Platt"
+      ],
+      "Added": "2026-12-24",
+      "Scope": "None",
+      "Comments": [
+        "Ripuarian dialect spoken in and around the city of Aachen, Germany."
+      ],
+      "Prefix": [
+        "ksh"
       ]
     },
     {
